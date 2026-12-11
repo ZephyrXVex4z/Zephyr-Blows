@@ -19,6 +19,10 @@
 
 <br /><br />
 
+<img src="assets/brand/logo-horizontal-dark.svg" alt="Logo de Zephyr Blows" height="56" />
+
+<br /><br />
+
 <img src="assets/readme/hero.png" alt="Portada de Zephyr Blows con el título en partículas" width="100%" />
 
 <sub>Antes llamado EFFECT LAB.</sub>
@@ -39,6 +43,7 @@
 - [Accesibilidad](#accesibilidad)
 - [Tecnologías](#tecnologías)
 - [Navegadores](#navegadores)
+- [Marca](#marca)
 - [Contribuir](#contribuir)
 - [Licencia](#licencia)
 - [Autor](#autor)
@@ -112,6 +117,7 @@ zephyr-blows/
 ├── index.html                 Marcado de todas las secciones y demos
 ├── zephyr-blows-skill.zip     Skill descargable para Claude u otra IA
 ├── LICENSE · NOTICE           Licencia Apache 2.0 y avisos de terceros
+├── assets/brand/              Logos, favicon, íconos de app y og-image
 ├── assets/readme/             Capturas para este README
 ├── css/
 │   ├── base.css               Tokens de diseño, temas, reset, accesibilidad
@@ -176,6 +182,10 @@ HTML5 semántico · CSS3 (custom properties, `color-mix()`, `backdrop-filter`, c
 ## Navegadores
 
 Probado en versiones actuales de Chromium. Las funciones avanzadas (View Transitions, Vibration, giroscopio) se detectan antes de usarse y tienen alternativa. La sección 10 muestra qué soporta tu navegador.
+
+## Marca
+
+Los logos para la web están en [`assets/brand/`](assets/brand): favicon (SVG e ICO), íconos de app, `site.webmanifest`, imagen para compartir (`og-image.png`) y logos en SVG para fondos oscuros y claros. El símbolo es una «Z» cuyo trazo inferior se rompe en ráfagas de viento. Paleta: Lime `#C6FF4A`, Ink `#0A0D05`, Paper `#ECEEE8`, Deep Green `#2F6B00`.
 
 ## Contribuir
 

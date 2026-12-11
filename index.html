@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Zephyr Blows — Laboratorio interactivo de efectos web</title>
   <meta name="description" content="Zephyr Blows: laboratorio experimental con más de 80 demostraciones funcionales de animaciones, cursor, gestos táctiles, tarjetas, fondos, componentes UI, WebGL y Three.js." />
-  <meta name="theme-color" content="#07080a" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M11 6h10M13 6v7l-6 11a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-11V6' fill='none' stroke='%23c6ff4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0a0d05" />
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/brand/site.webmanifest" />
+  <meta property="og:title" content="Zephyr Blows — Interactive Effects Playground" />
+  <meta property="og:description" content="Más de 80 efectos visuales, animaciones e interacciones del frontend moderno que puedes tocar, ajustar y reiniciar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/brand/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +30,7 @@
 
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-zb" viewBox="0 0 64 64"><path fill="currentColor" d="M19.5 15H45Q48 15 48 18V19.6L30.6 41H38.5a3.5 3.5 0 0 1 0 7H19Q16 48 16 45V43.4L33.4 22H19.5a3.5 3.5 0 0 1 0-7z"/><rect fill="currentColor" x="42.5" y="41" width="9.5" height="7" rx="3.5"/><circle fill="currentColor" cx="56.5" cy="44.5" r="2.6"/><rect fill="currentColor" x="6" y="25.5" width="13" height="4.4" rx="2.2" opacity=".55"/><rect fill="currentColor" x="2.5" y="32.5" width="9" height="4.4" rx="2.2" opacity=".3"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -51,7 +60,7 @@
 
   <header class="topbar" id="topbar">
     <a class="brand" href="#hero" aria-label="Zephyr Blows, inicio">
-      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask" /></svg>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-zb" /></svg>
       <span class="brand__name">ZEPHYR<b>BLOWS</b></span>
       <span class="brand__ver">v1.0</span>
     </a>
@@ -1064,7 +1073,7 @@ Respetando prefers-reduced-motion.</textarea></label>
 
   <footer class="footer">
     <div class="footer__inner">
-      <p class="brand brand--footer"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask" /></svg><span class="brand__name">ZEPHYR<b>BLOWS</b></span></p>
+      <p class="brand brand--footer"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-zb" /></svg><span class="brand__name">ZEPHYR<b>BLOWS</b></span></p>
       <p class="footer__text">HTML5 · CSS3 · JavaScript (ES Modules) · Canvas 2D · WebGL · Three.js · Web Animations API · View Transitions API · Pointer Events · IntersectionObserver</p>
       <p class="footer__text">Código abierto bajo <a href="LICENSE">licencia Apache 2.0</a> · <a href="zephyr-blows-skill.zip" download data-skill-dl>Descargar la Skill</a> · <a href="https://github.com/ZephyrXVex4z" target="_blank" rel="noopener">GitHub de Zephyr</a></p>
       <a class="btn btn--ghost btn--sm" href="#hero">Volver arriba</a>
