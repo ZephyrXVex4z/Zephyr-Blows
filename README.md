@@ -128,7 +128,8 @@ zephyr-blows/
 │   ├── main.js                Punto de entrada (cada módulo aislado con try/catch)
 │   ├── core/
 │   │   ├── state.js           Ajustes globales en memoria y detección del entorno
-│   │   ├── loop.js            Scheduler único con requestAnimationFrame
+│   │   ├── loop.js            Scheduler único con requestAnimationFrame (se duerme en reposo)
+│   │   ├── offscreen.js       Pausa animaciones CSS/WAAPI de demos fuera de pantalla
 │   │   └── utils.js           Helpers, registro de demos, reinicio y variables CSS
 │   └── modules/
 │       ├── shell.js           Navegación, scroll, drawer, revelado, reinicios
@@ -162,7 +163,9 @@ zephyr-blows/
 
 ## Rendimiento
 
-- Un solo bucle `requestAnimationFrame`; cada tarea se pausa fuera de pantalla (IntersectionObserver) y con la pestaña oculta.
+- Un solo bucle `requestAnimationFrame`; cada tarea se pausa fuera de pantalla (IntersectionObserver) y con la pestaña oculta. Si no queda ninguna tarea activa, el bucle se duerme y despierta solo cuando hace falta.
+- Las animaciones CSS y las Web Animations infinitas de cada demo se pausan mientras está fuera de pantalla (`js/core/offscreen.js`), y las demos lejanas usan `content-visibility: auto` para saltarse layout y pintado.
+- Sin layout forzado por frame: tamaños y posiciones se cachean (ResizeObserver, scroll) y las variables CSS solo se escriben cuando su valor cambia. En reposo, el cursor, los botones magnéticos y la distorsión SVG no hacen trabajo.
 - DPR limitado según el modo. El **modo bajo consumo** reduce resolución, partículas y FPS del fondo, y se sugiere en dispositivos modestos.
 - Three.js se carga con `import()` dinámico al acercarse a la sección 3D.
 - Animaciones sobre `transform` y `opacity` siempre que es posible.

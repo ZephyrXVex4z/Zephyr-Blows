@@ -17,16 +17,19 @@ function tilt() {
     stage.addEventListener('pointermove', (e) => { if (s.down || e.pointerType === 'mouse') pt(e); });
     const off = () => { s.down = false; s.on = false; s.tx = 0; s.ty = 0; };
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => stage.addEventListener(ev, off));
+    card.style.transformStyle = 'preserve-3d';
+    const holo = card.hasAttribute('data-holo');
+    const last = {}; // dedupe writes: only touch the style when a value actually changes
+    const put = (k, v) => { if (last[k] !== v) { last[k] = v; if (k === 't') card.style.transform = v; else card.style.setProperty(k, v); } };
     addTask('tilt', (dt, time) => {
       // idle sway so cards feel alive on touch devices before interaction
       const ix = s.on ? s.tx : Math.sin(time * 0.7) * 0.25, iy = s.on ? s.ty : Math.cos(time * 0.9) * 0.2;
       s.x = lerp(s.x, ix, 0.12); s.y = lerp(s.y, iy, 0.12);
       const m = (card.closest('#card-tilt') ? num(maxEl) : 14) * settings.get('intensity');
-      card.style.transform = `perspective(1000px) rotateY(${s.x * m}deg) rotateX(${-s.y * m}deg) ${s.on ? 'scale(1.03)' : ''}`;
-      card.style.setProperty('--gx', 50 + s.x * 50 + '%'); card.style.setProperty('--gy', 50 + s.y * 50 + '%');
-      card.style.setProperty('--go', s.on ? 1 : 0.35);
-      if (card.hasAttribute('data-holo')) { card.style.setProperty('--hx', 50 + s.x * 45 + '%'); card.style.setProperty('--hy', 50 + s.y * 45 + '%'); }
-      card.style.transformStyle = 'preserve-3d';
+      put('t', `perspective(1000px) rotateY(${(s.x * m).toFixed(2)}deg) rotateX(${(-s.y * m).toFixed(2)}deg) ${s.on ? 'scale(1.03)' : ''}`);
+      put('--gx', (50 + s.x * 50).toFixed(2) + '%'); put('--gy', (50 + s.y * 50).toFixed(2) + '%');
+      put('--go', s.on ? '1' : '0.35');
+      if (holo) { put('--hx', (50 + s.x * 45).toFixed(2) + '%'); put('--hy', (50 + s.y * 45).toFixed(2) + '%'); }
     }, { el: card, respectReduced: false });
     const demo = card.closest('.demo');
     if (demo && demo.id) registerDemo(demo.id, { reset() { off(); card.classList.remove('no-glare'); } });
@@ -83,7 +86,9 @@ function reveal() {
 
 function light() {
   const st = $('#light-stage'), H = $('#light-h'), soft = $('#light-soft');
-  const blocks = $$('.lit-block', st);
+  const blocks = $$('.lit-block', st).map((el) => ({ el, fx: parseFloat(el.style.getPropertyValue('--x')) / 100, fy: parseFloat(el.style.getPropertyValue('--y')) / 100, sh: '', la: '' }));
+  let W = st.clientWidth, Hh = st.clientHeight; // cached stage size (ResizeObserver) — no layout reads per frame
+  new ResizeObserver(() => { W = st.clientWidth; Hh = st.clientHeight; }).observe(st);
   let tx = 0.5, ty = 0.3, x = 0.5, y = 0.3, user = false, down = false;
   const pt = (e) => { const r = st.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width, 0, 1); ty = clamp((e.clientY - r.top) / r.height, 0, 1); user = true; };
   st.addEventListener('pointerdown', (e) => { down = true; st.setPointerCapture(e.pointerId); pt(e); });
@@ -93,15 +98,16 @@ function light() {
   addTask('light', (dt, time) => {
     if (!user) { tx = 0.5 + Math.cos(time * 0.6) * 0.38; ty = 0.45 + Math.sin(time * 0.9) * 0.35; }
     x = lerp(x, tx, 0.12); y = lerp(y, ty, 0.12);
-    st.style.setProperty('--lx', x * 100 + '%'); st.style.setProperty('--ly', y * 100 + '%');
-    const r = st.getBoundingClientRect(); const h = num(H), sf = num(soft), sk = settings.get('shadow');
+    st.style.setProperty('--lx', (x * 100).toFixed(2) + '%'); st.style.setProperty('--ly', (y * 100).toFixed(2) + '%');
+    const h = num(H), sf = num(soft), sk = settings.get('shadow');
     for (const b of blocks) {
-      const bx = (parseFloat(b.style.getPropertyValue('--x')) / 100) * r.width, by = (parseFloat(b.style.getPropertyValue('--y')) / 100) * r.height;
-      const dx = bx - x * r.width, dy = by - y * r.height, d = Math.hypot(dx, dy) || 1;
+      const dx = (b.fx - x) * W, dy = (b.fy - y) * Hh, d = Math.hypot(dx, dy) || 1;
       const len = Math.min(80, d * 0.25) * h * sk;
       const ox = (dx / d) * len, oy = (dy / d) * len;
-      b.style.setProperty('--shadow', `${ox.toFixed(1)}px ${oy.toFixed(1)}px ${(sf + len * 0.4).toFixed(1)}px rgba(0,0,0,${(0.55 - Math.min(0.3, d / 1400)).toFixed(2)})`);
-      b.style.setProperty('--la', `${(Math.atan2(-dy, -dx) * 180 / Math.PI + 90).toFixed(1)}deg`);
+      const sh = `${ox.toFixed(1)}px ${oy.toFixed(1)}px ${(sf + len * 0.4).toFixed(1)}px rgba(0,0,0,${(0.55 - Math.min(0.3, d / 1400)).toFixed(2)})`;
+      const la = `${(Math.atan2(-dy, -dx) * 180 / Math.PI + 90).toFixed(1)}deg`;
+      if (sh !== b.sh) { b.sh = sh; b.el.style.setProperty('--shadow', sh); }
+      if (la !== b.la) { b.la = la; b.el.style.setProperty('--la', la); }
     }
   }, { el: st, respectReduced: false });
   registerDemo('card-light', { reset() { user = false; } });

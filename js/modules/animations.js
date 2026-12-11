@@ -61,14 +61,17 @@ function spring() {
   ePane.addEventListener('pointerdown', (e) => { moveTarget(e); ePane.setPointerCapture(e.pointerId); });
   ePane.addEventListener('pointermove', (e) => { if (e.buttons) moveTarget(e); });
   ePane.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(); } });
+  // Pane sizes cached via ResizeObserver: the task only writes transforms (no forced layout).
+  let bH = bPane.clientHeight, eW = ePane.clientWidth, eH = ePane.clientHeight;
+  const ro = new ResizeObserver(() => { bH = bPane.clientHeight; eW = ePane.clientWidth; eH = ePane.clientHeight; });
+  ro.observe(bPane); ro.observe(ePane);
   addTask('spring', (dt) => {
-    const h = bPane.clientHeight - 20 - 44; // floor offset & ball size
+    const h = bH - 20 - 44; // floor offset & ball size
     b.v += 1800 * dt; b.y += b.v * dt;
     if (b.y > h) { b.y = h; b.v = -b.v * num(rest); if (Math.abs(b.v) < 40) b.v = 0; }
     const squash = b.y >= h - 1 && Math.abs(b.v) > 80 ? 0.75 : 1;
     ball.style.transform = `translateY(${b.y}px) scale(${2 - squash}, ${squash})`;
-    const r = ePane.getBoundingClientRect();
-    if (!s.init && r.width) { s.x = s.tx = r.width / 2; s.y = s.ty = r.height / 2; s.init = true; }
+    if (!s.init && eW) { s.x = s.tx = eW / 2; s.y = s.ty = eH / 2; s.init = true; }
     const k = num(K), d = num(D);
     const ax = -k * (s.x - s.tx) - d * s.vx, ay = -k * (s.y - s.ty) - d * s.vy;
     s.vx += ax * dt; s.vy += ay * dt; s.x += s.vx * dt; s.y += s.vy * dt;

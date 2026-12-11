@@ -13,6 +13,9 @@ function grade(el, v, good, mid, invert = false) {
 }
 
 function monitor() {
+  // Accent read once and refreshed on theme/accent changes (not via getComputedStyle every frame).
+  let perfAccent = toHex(cssVar('--accent'));
+  settings.subscribe((c) => { if ('accent' in c || 'theme' in c) requestAnimationFrame(() => (perfAccent = toHex(cssVar('--accent')))); });
   const fpsEl = $('#ps-fps'), msEl = $('#ps-ms'), taskEl = $('#ps-tasks'), domEl = $('#ps-dom'), memEl = $('#ps-mem'), dprEl = $('#ps-dpr');
   const canvas = $('#perf-canvas'), view = fitCanvas(canvas);
   const hist = []; let t = 0; let stress = null;
@@ -30,7 +33,7 @@ function monitor() {
       dprEl.textContent = env.dpr.toFixed(2);
     }
     const { ctx, w, h } = view; ctx.clearRect(0, 0, w, h);
-    const accent = toHex(cssVar('--accent'));
+    const accent = perfAccent;
     // stress particles render behind the graph
     if (stress) {
       ctx.fillStyle = 'rgba(255,255,255,.55)';

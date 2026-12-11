@@ -10,6 +10,7 @@ import { initBackgrounds } from './modules/backgrounds.js';
 import { initUI } from './modules/ui-components.js';
 import { initWebGL } from './modules/webgl.js';
 import { initPerf } from './modules/perf.js';
+import { initOffscreen } from './core/offscreen.js';
 
 const modules = [
   ['hero', initHero], ['animations', initAnimations], ['cursor', initCursor], ['touch', initTouch],
@@ -23,6 +24,7 @@ for (const [name, init] of modules) {
 // Shell last: it snapshots every control's default value for the reset buttons
 // and binds generic CSS-variable controls once all demos have built their DOM.
 try { initShell(); } catch (err) { console.error('[effect-lab] shell', err); }
+try { initOffscreen(); } catch (err) { console.error('[effect-lab] offscreen', err); }
 document.documentElement.classList.add('is-ready');
 
 // "Activar todos los efectos compatibles": also switch on every optional effect toggle inside demos.

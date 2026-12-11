@@ -32,10 +32,19 @@ function globalCursor() {
   window.addEventListener('pointerup', () => root.classList.remove('is-down'));
   document.addEventListener('pointerleave', () => root.classList.add('is-hidden'));
   document.addEventListener('pointerenter', () => root.classList.remove('is-hidden'));
-  let rgb = accentRGB();
+  let rgb = accentRGB(), idle = false;
   settings.subscribe((c) => { if ('accent' in c || 'theme' in c) requestAnimationFrame(() => (rgb = accentRGB())); });
   addTask('cursor', () => {
     if (!settings.get('cursor') || !env.hover) { if (hist.length) { hist.length = 0; view.ctx.clearRect(0, 0, view.w, view.h); } return; }
+    // Idle: pointer still, ring settled and trail fully collapsed -> skip writes and redraws.
+    const settled = Math.abs(r.x - m.x) < 0.1 && Math.abs(r.y - m.y) < 0.1;
+    const last = hist[hist.length - 1];
+    const still = !last || (last.x === m.x && last.y === m.y);
+    if (settled && still && seen && hist.length && hist[0].x === m.x && hist[0].y === m.y) {
+      if (!idle) { idle = true; dot.style.transform = `translate(${m.x}px, ${m.y}px)`; ring.style.transform = `translate(${m.x}px, ${m.y}px)`; view.ctx.clearRect(0, 0, view.w, view.h); }
+      return;
+    }
+    idle = false;
     r.x = lerp(r.x, m.x, 0.18); r.y = lerp(r.y, m.y, 0.18);
     dot.style.transform = `translate(${m.x}px, ${m.y}px)`;
     ring.style.transform = `translate(${r.x}px, ${r.y}px)`;
@@ -139,21 +148,38 @@ function particlesDemo() {
 /* ---------- CU·04 magnetic buttons (also used by hero CTAs) ---------- */
 function magnetic() {
   const strength = $('#mag-strength'), radius = $('#mag-radius');
-  const items = $$('.magnetic').map((el) => ({ el, inner: el.querySelector('span, svg'), x: 0, y: 0, tx: 0, ty: 0 }));
-  let mx = -9999, my = -9999;
-  window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { mx = my = -9999; } });
-  addTask('magnetic', () => {
-    const S = num(strength) * settings.get('intensity'), R = num(radius);
+  const items = $$('.magnetic').map((el) => ({ el, inner: el.querySelector('span, svg'), x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0, half: 0, on: false, idle: true }));
+  let mx = -9999, my = -9999, moved = true, dirty = true;
+  // Rects are cached and only re-measured after scroll/resize, so the task never forces layout.
+  const invalidate = () => { dirty = true; moved = true; };
+  window.addEventListener('scroll', invalidate, { passive: true });
+  window.addEventListener('resize', invalidate, { passive: true });
+  window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; moved = true; }, { passive: true });
+  window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { mx = my = -9999; moved = true; } });
+  const measure = () => {
     for (const it of items) {
       const r = it.el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) continue;
-      const cx = r.left + r.width / 2 - it.x, cy = r.top + r.height / 2 - it.y;
-      const dx = mx - cx, dy = my - cy; const d = Math.hypot(dx, dy);
-      const reach = R + Math.max(r.width, r.height) / 2;
+      it.on = r.bottom > 0 && r.top < innerHeight && r.width > 0;
+      it.cx = r.left + r.width / 2 - it.x; it.cy = r.top + r.height / 2 - it.y; it.half = Math.max(r.width, r.height) / 2;
+    }
+    dirty = false;
+  };
+  addTask('magnetic', () => {
+    if (!moved && items.every((it) => it.idle)) return; // nothing to do this frame
+    if (dirty) measure();
+    moved = false;
+    const S = num(strength) * settings.get('intensity'), R = num(radius);
+    for (const it of items) {
+      if (!it.on) continue;
+      const dx = mx - it.cx, dy = my - it.cy; const d = Math.hypot(dx, dy);
+      const reach = R + it.half;
       if (d < reach) { const f = 1 - d / reach; it.tx = dx * S * (0.4 + f * 0.6); it.ty = dy * S * (0.4 + f * 0.6); } else { it.tx = 0; it.ty = 0; }
       it.x = lerp(it.x, it.tx, 0.16); it.y = lerp(it.y, it.ty, 0.16);
-      if (Math.abs(it.x) < 0.05 && Math.abs(it.y) < 0.05 && !it.tx) { it.el.style.transform = ''; if (it.inner) it.inner.style.transform = ''; continue; }
+      if (Math.abs(it.x) < 0.05 && Math.abs(it.y) < 0.05 && !it.tx) {
+        if (!it.idle) { it.x = it.y = 0; it.el.style.transform = ''; if (it.inner) it.inner.style.transform = ''; it.idle = true; }
+        continue;
+      }
+      it.idle = false;
       it.el.style.transform = `translate(${it.x}px, ${it.y}px)`;
       if (it.inner) it.inner.style.transform = `translate(${it.x * 0.35}px, ${it.y * 0.35}px)`;
     }
@@ -183,7 +209,14 @@ function proximity() {
     const w = grid.clientWidth; const cols = w < 400 ? 8 : w < 700 ? 10 : 14; const rows = Math.max(4, Math.round((grid.clientHeight || 220) / (w / cols)));
     grid.style.setProperty('--cols', cols);
     grid.innerHTML = '<i></i>'.repeat(cols * rows);
-    cells = $$('i', grid).map((el) => ({ el, p: 0 }));
+    cells = $$('i', grid).map((el) => ({ el, p: 0, s: '', x: 0, y: 0 }));
+    layout();
+  };
+  // Cell centres are cached relative to the grid (re-measured only on resize), so each frame
+  // costs one rect read instead of one forced layout per cell.
+  const layout = () => {
+    const gr = grid.getBoundingClientRect();
+    for (const c of cells) { const r = c.el.getBoundingClientRect(); c.x = r.left - gr.left + r.width / 2; c.y = r.top - gr.top + r.height / 2; }
   };
   let mx = -999, my = -999, active = false;
   const st = grid.parentElement;
@@ -193,13 +226,13 @@ function proximity() {
   addTask('prox', (dt, time) => {
     const rad = num(R), k = num(K);
     const gr = grid.getBoundingClientRect();
-    const px = active ? mx : gr.left + gr.width / 2 + Math.cos(time) * gr.width * 0.35, py = active ? my : gr.top + gr.height / 2 + Math.sin(time * 1.4) * gr.height * 0.3;
+    const px = active ? mx - gr.left : gr.width / 2 + Math.cos(time) * gr.width * 0.35, py = active ? my - gr.top : gr.height / 2 + Math.sin(time * 1.4) * gr.height * 0.3;
     for (const c of cells) {
-      const r = c.el.getBoundingClientRect();
-      const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
+      const d = Math.hypot(c.x - px, c.y - py);
       const t = clamp(1 - d / rad, 0, 1) * k;
       c.p = lerp(c.p, t, 0.2);
-      c.el.style.setProperty('--p', c.p.toFixed(3));
+      const v = c.p.toFixed(3);
+      if (v !== c.s) { c.s = v; c.el.style.setProperty('--p', v); } // skip unchanged writes
     }
   }, { el: grid });
   registerDemo('demo-proximity', { reset: build });
@@ -215,11 +248,16 @@ function distort() {
   });
   st.addEventListener('pointerleave', () => (last = null));
   st.addEventListener('pointerdown', () => (energy += 80));
+  let dScale = '', dSeed = '';
   onInput(freq, () => turb.setAttribute('baseFrequency', `${freq.value} ${num(freq) * 2.5}`));
   addTask('distort', (dt, time) => {
     energy = Math.min(energy, num(max)) * 0.92;
-    disp.setAttribute('scale', (energy * settings.get('intensity')).toFixed(1));
-    turb.setAttribute('seed', String(Math.floor(time * 6) % 50));
+    // At rest the displacement is 0: stop touching the SVG filter so it isn't re-rasterised every frame.
+    const sc = (energy * settings.get('intensity')).toFixed(1);
+    if (sc === '0.0' && dScale === sc) return;
+    if (sc !== dScale) { dScale = sc; disp.setAttribute('scale', sc); }
+    const seed = String(Math.floor(time * 6) % 50);
+    if (seed !== dSeed) { dSeed = seed; turb.setAttribute('seed', seed); }
   }, { el: st });
   registerDemo('demo-distort', { reset() { energy = 0; turb.setAttribute('baseFrequency', '0.012 0.03'); } });
 }
