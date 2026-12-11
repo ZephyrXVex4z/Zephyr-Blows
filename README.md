@@ -1,4 +1,4 @@
-# EFFECT LAB — Interactive Effects Playground
+# Zephyr Blows — Interactive Effects Playground
 
 Laboratorio experimental de efectos visuales, animaciones, interacciones y capacidades del frontend moderno. Tiene 10 secciones y más de 80 demos funcionales. Cada demo incluye su nombre, una descripción, controles reales y un botón de reinicio.
 
