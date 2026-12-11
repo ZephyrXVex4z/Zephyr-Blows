@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="es" data-theme="phosphor">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EFFECT LAB — Laboratorio interactivo de efectos web</title>
+  <meta name="description" content="EFFECT LAB: laboratorio experimental con más de 80 demostraciones funcionales de animaciones, cursor, gestos táctiles, tarjetas, fondos, componentes UI, WebGL y Three.js." />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M11 6h10M13 6v7l-6 11a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-11V6' fill='none' stroke='%23c6ff4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/demos.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- Global layers -->
+  <canvas id="ambient" class="ambient" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="cursor-trail" class="cursor-trail" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#hero" aria-label="EFFECT LAB, inicio">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask" /></svg>
+      <span class="brand__name">EFFECT<b>LAB</b></span>
+      <span class="brand__ver">v1.0</span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#animaciones">Animación</a>
+      <a href="#cursor">Cursor</a>
+      <a href="#touch">Táctil</a>
+      <a href="#cards">Tarjetas</a>
+      <a href="#backgrounds">Fondos</a>
+      <a href="#ui">UI</a>
+      <a href="#webgl">3D/WebGL</a>
+      <a href="#panel">Panel</a>
+      <a href="#perf">Rendimiento</a>
+    </nav>
+    <div class="topbar__actions">
+      <button class="btn btn--ghost btn--sm" id="btn-all-on" type="button" title="Activar todos los efectos compatibles"><svg aria-hidden="true"><use href="#i-zap" /></svg><span>Todo ON</span></button>
+      <button class="icon-btn" id="btn-settings" type="button" aria-label="Abrir ajustes rápidos" aria-controls="drawer" aria-expanded="false"><svg aria-hidden="true"><use href="#i-settings" /></svg></button>
+      <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-label="Abrir menú de secciones" aria-controls="mobile-nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Secciones (móvil)" hidden>
+    <ol>
+      <li><a href="#hero"><span>01</span>Inicio</a></li>
+      <li><a href="#animaciones"><span>02</span>Animaciones</a></li>
+      <li><a href="#cursor"><span>03</span>Cursor</a></li>
+      <li><a href="#touch"><span>04</span>Táctil</a></li>
+      <li><a href="#cards"><span>05</span>Tarjetas</a></li>
+      <li><a href="#backgrounds"><span>06</span>Fondos</a></li>
+      <li><a href="#ui"><span>07</span>Componentes UI</a></li>
+      <li><a href="#webgl"><span>08</span>3D y WebGL</a></li>
+      <li><a href="#panel"><span>09</span>Panel global</a></li>
+      <li><a href="#perf"><span>10</span>Rendimiento</a></li>
+    </ol>
+  </nav>
+
+  <aside class="rail" aria-label="Progreso de secciones">
+    <a href="#hero" data-rail="hero" aria-label="Inicio"></a>
+    <a href="#animaciones" data-rail="animaciones" aria-label="Animaciones"></a>
+    <a href="#cursor" data-rail="cursor" aria-label="Cursor"></a>
+    <a href="#touch" data-rail="touch" aria-label="Táctil"></a>
+    <a href="#cards" data-rail="cards" aria-label="Tarjetas"></a>
+    <a href="#backgrounds" data-rail="backgrounds" aria-label="Fondos"></a>
+    <a href="#ui" data-rail="ui" aria-label="Componentes UI"></a>
+    <a href="#webgl" data-rail="webgl" aria-label="3D y WebGL"></a>
+    <a href="#panel" data-rail="panel" aria-label="Panel global"></a>
+    <a href="#perf" data-rail="perf" aria-label="Rendimiento"></a>
+  </aside>
+
+  <main id="main">
+    <!-- ============ 01 HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="eyebrow hero__eyebrow"><span class="dot-live"></span> Laboratorio experimental · 10 módulos · 80+ efectos</p>
+        <h1 class="hero__title" id="hero-title" aria-label="EFFECT LAB">
+          <span class="hero__line" data-split>EFFECT</span>
+          <span class="hero__line hero__line--outline" data-split>LAB</span>
+        </h1>
+        <p class="hero__lead">Un banco de pruebas vivo para <span class="rotator" id="hero-rotator" aria-live="polite">animaciones</span><br class="hide-sm" /> construido con CSS, Canvas, WebGL y Three.js. Todo lo que ves aquí se puede tocar, ajustar y reiniciar.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary magnetic" href="#animaciones"><span>Entrar al laboratorio</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          <a class="btn btn--glass magnetic" href="#panel"><svg aria-hidden="true"><use href="#i-settings" /></svg><span>Panel global</span></a>
+        </div>
+        <div class="hero__tools" role="group" aria-label="Controles de la animación de bienvenida">
+          <button class="chip" type="button" id="hero-scatter">Dispersar</button>
+          <button class="chip" type="button" id="hero-assemble">Reagrupar</button>
+          <button class="chip" type="button" id="hero-cycle">Cambiar palabra</button>
+          <button class="chip chip--icon" type="button" id="hero-reset" aria-label="Reiniciar animación de bienvenida"><svg aria-hidden="true"><use href="#i-reset" /></svg></button>
+        </div>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>Demostraciones</dt><dd data-count="84">0</dd></div>
+        <div><dt>Controles reales</dt><dd data-count="190">0</dd></div>
+        <div><dt>Dependencias</dt><dd data-count="1">0</dd></div>
+        <div><dt>Objetivo FPS</dt><dd data-count="60">0</dd></div>
+      </dl>
+      <a class="scroll-cue" href="#animaciones" aria-label="Desplazarse a la primera sección"><span></span></a>
+    </section>
+
+    <!-- ============ 02 ANIMACIONES ============ -->
+    <section class="lab" id="animaciones" aria-labelledby="t-anim">
+      <header class="lab__head reveal">
+        <p class="lab__index">02 / Animaciones</p>
+        <h2 id="t-anim">Showcase de animaciones</h2>
+        <p class="lab__desc">Movimiento con intención: entradas, física de resortes, morphing, texto cinético, scroll y transiciones. Cada pieza usa la técnica más adecuada: Web Animations API, keyframes CSS, SVG o física en JavaScript.</p>
+      </header>
+
+      <div class="grid grid--anim">
+        <article class="demo demo--wide" id="demo-entrances">
+          <header class="demo__head"><span class="demo__tag">AN·01</span><h3>Fade, Slide, Zoom y Flip</h3><p>Entradas y salidas coreografiadas con Web Animations API y escalonado configurable.</p></header>
+          <div class="demo__stage stage-entrances"><div class="entr-grid" id="entr-grid"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Efecto</span>
+              <select id="entr-effect">
+                <option value="fade">Fade</option><option value="slide-up" selected>Slide ↑</option><option value="slide-down">Slide ↓</option><option value="slide-left">Slide ←</option><option value="slide-right">Slide →</option><option value="zoom-in">Zoom in</option><option value="zoom-out">Zoom out</option><option value="flip">Flip 3D</option><option value="blur">Blur in</option>
+              </select></label>
+            <label class="ctl"><span>Escalonado</span><input type="range" id="entr-stagger" min="0" max="250" step="10" value="70" data-suffix="ms" /><output for="entr-stagger"></output></label>
+            <label class="ctl"><span>Duración</span><input type="range" id="entr-dur" min="200" max="1800" step="50" value="700" data-suffix="ms" /><output for="entr-dur"></output></label>
+            <div class="btn-row"><button class="btn btn--sm btn--primary" id="entr-in" type="button">Entrar</button><button class="btn btn--sm btn--ghost" id="entr-out" type="button">Salir</button></div>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-spring">
+          <header class="demo__head"><span class="demo__tag">AN·02</span><h3>Bounce y Elastic</h3><p>Física real: gravedad con restitución y un resorte amortiguado. Toca el panel derecho para mover el objetivo.</p></header>
+          <div class="demo__stage stage-spring">
+            <div class="spring-pane" id="bounce-pane"><span class="pane-label">Bounce</span><div class="ball" id="bounce-ball"></div><div class="floor"></div></div>
+            <div class="spring-pane" id="elastic-pane" tabindex="0" aria-label="Zona elástica: toca o pulsa Enter para mover el objetivo"><span class="pane-label">Elastic</span><div class="spring-target" id="elastic-target"></div><div class="spring-box" id="elastic-box"></div></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Restitución</span><input type="range" id="spring-rest" min="0.3" max="0.95" step="0.01" value="0.72" /><output for="spring-rest"></output></label>
+            <label class="ctl"><span>Rigidez</span><input type="range" id="spring-k" min="40" max="600" step="10" value="180" /><output for="spring-k"></output></label>
+            <label class="ctl"><span>Amortiguación</span><input type="range" id="spring-d" min="2" max="40" step="1" value="9" /><output for="spring-d"></output></label>
+            <button class="btn btn--sm btn--primary" id="spring-drop" type="button">Lanzar</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-morph">
+          <header class="demo__head"><span class="demo__tag">AN·03</span><h3>Morphing de formas</h3><p>Interpolación de 96 puntos polares en SVG: cada forma se transforma suavemente en la siguiente.</p></header>
+          <div class="demo__stage stage-morph"><svg viewBox="-110 -110 220 220" class="morph-svg" aria-hidden="true"><defs><linearGradient id="morph-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)" /><stop offset="1" stop-color="var(--accent-2)" /></linearGradient></defs><path id="morph-path" fill="url(#morph-grad)" /></svg></div>
+          <div class="demo__controls">
+            <div class="seg" role="group" aria-label="Forma destino" id="morph-shapes">
+              <button type="button" data-shape="circle" aria-pressed="true">Círculo</button><button type="button" data-shape="star" aria-pressed="false">Estrella</button><button type="button" data-shape="heart" aria-pressed="false">Corazón</button><button type="button" data-shape="square" aria-pressed="false">Cuadro</button><button type="button" data-shape="flower" aria-pressed="false">Flor</button>
+            </div>
+            <label class="ctl"><span>Ondulación</span><input type="range" id="morph-wobble" min="0" max="20" step="1" value="6" /><output for="morph-wobble"></output></label>
+            <label class="switch"><input type="checkbox" id="morph-auto" checked /><span class="switch__ui"></span><span>Ciclo automático</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-loops">
+          <header class="demo__head"><span class="demo__tag">AN·04</span><h3>Animaciones infinitas</h3><p>Cuatro bucles con keyframes CSS puros: órbita, péndulo, marquesina y hélice.</p></header>
+          <div class="demo__stage stage-loops">
+            <div class="loop-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <div class="loop-pendulum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="loop-helix" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+            <div class="loop-marquee" aria-hidden="true"><div><span>CSS · CANVAS · WEBGL · SVG · THREE.JS · WAAPI ·&nbsp;</span><span>CSS · CANVAS · WEBGL · SVG · THREE.JS · WAAPI ·&nbsp;</span></div></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Velocidad local</span><input type="range" id="loops-speed" min="0.2" max="3" step="0.1" value="1" data-var="--loop-k" data-suffix="×" /><output for="loops-speed"></output></label>
+            <label class="switch"><input type="checkbox" id="loops-run" checked /><span class="switch__ui"></span><span>Reproducir</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-kinetic">
+          <header class="demo__head"><span class="demo__tag">AN·05</span><h3>Texto animado</h3><p>Texto dividido en caracteres con cinco coreografías distintas: ola, decodificación, ascenso, glitch y barrido.</p></header>
+          <div class="demo__stage stage-kinetic"><p class="kinetic" id="kinetic-text" aria-live="polite">Movimiento con intención</p></div>
+          <div class="demo__controls">
+            <label class="ctl ctl--grow"><span>Texto</span><input type="text" id="kinetic-input" value="Movimiento con intención" maxlength="40" /></label>
+            <label class="ctl"><span>Modo</span><select id="kinetic-mode"><option value="wave">Ola</option><option value="scramble">Decodificar</option><option value="rise">Ascenso</option><option value="glitch">Glitch</option><option value="sweep">Barrido</option></select></label>
+            <button class="btn btn--sm btn--primary" id="kinetic-play" type="button">Animar</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-typewriter">
+          <header class="demo__head"><span class="demo__tag">AN·06</span><h3>Typewriter</h3><p>Escritura y borrado con variación humana de ritmo. Edita las frases (una por línea).</p></header>
+          <div class="demo__stage stage-type"><p class="typewriter"><span class="tw-prompt">&gt;</span> <span id="tw-out"></span><span class="tw-caret" id="tw-caret"></span></p></div>
+          <div class="demo__controls">
+            <label class="ctl ctl--grow"><span>Frases</span><textarea id="tw-lines" rows="3">Construyendo interfaces vivas.
+Animando con requestAnimationFrame.
+Respetando prefers-reduced-motion.</textarea></label>
+            <label class="ctl"><span>Ritmo</span><input type="range" id="tw-speed" min="15" max="160" step="5" value="55" data-suffix="ms" /><output for="tw-speed"></output></label>
+            <label class="ctl"><span>Cursor</span><select id="tw-caret-style"><option value="bar">Barra</option><option value="block">Bloque</option><option value="under">Subrayado</option></select></label>
+            <label class="switch"><input type="checkbox" id="tw-loop" checked /><span class="switch__ui"></span><span>Bucle</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-gradient">
+          <header class="demo__head"><span class="demo__tag">AN·07</span><h3>Gradientes animados</h3><p>Lineal, radial o cónico, animando ángulo, posición y tono en tiempo real.</p></header>
+          <div class="demo__stage stage-gradient" id="grad-stage"><span class="grad-label" id="grad-code">conic-gradient(...)</span></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Tipo</span><select id="grad-type"><option value="conic">Cónico</option><option value="linear">Lineal</option><option value="radial">Radial</option></select></label>
+            <label class="ctl ctl--color"><span>Color A</span><input type="color" id="grad-a" value="#c6ff4a" /></label>
+            <label class="ctl ctl--color"><span>Color B</span><input type="color" id="grad-b" value="#ff6b4a" /></label>
+            <label class="ctl ctl--color"><span>Color C</span><input type="color" id="grad-c" value="#3fd5ff" /></label>
+            <label class="ctl"><span>Velocidad</span><input type="range" id="grad-speed" min="0" max="3" step="0.1" value="1" data-suffix="×" /><output for="grad-speed"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-float">
+          <header class="demo__head"><span class="demo__tag">AN·08</span><h3>Elementos flotantes</h3><p>Deriva orgánica con ruido senoidal y repulsión opcional del puntero o dedo.</p></header>
+          <div class="demo__stage stage-float" id="float-stage"></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Amplitud</span><input type="range" id="float-amp" min="0" max="40" step="1" value="16" data-suffix="px" /><output for="float-amp"></output></label>
+            <label class="ctl"><span>Cantidad</span><input type="range" id="float-count" min="3" max="18" step="1" value="9" /><output for="float-count"></output></label>
+            <label class="switch"><input type="checkbox" id="float-repel" checked /><span class="switch__ui"></span><span>Repulsión</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-scrollanim">
+          <header class="demo__head"><span class="demo__tag">AN·09</span><h3>Animación basada en scroll</h3><p>Desplázate dentro del panel: el progreso del scroll controla rotación, escala, color y el anillo de progreso.</p></header>
+          <div class="demo__stage stage-scrollanim">
+            <div class="scroller" id="sa-scroller" tabindex="0" aria-label="Zona desplazable de demostración">
+              <div class="sa-sticky"><div class="sa-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="sa-track" /><circle cx="50" cy="50" r="44" class="sa-bar" id="sa-bar" /></svg><div class="sa-cube" id="sa-cube"></div></div><span class="sa-pct" id="sa-pct">0%</span></div>
+              <div class="sa-spacer"><span>Sigue bajando ↓</span></div>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Curva</span><select id="sa-ease"><option value="linear">Lineal</option><option value="easeInOut" selected>Ease in-out</option><option value="expo">Exponencial</option><option value="steps">Pasos</option></select></label>
+            <label class="ctl"><span>Giro máx.</span><input type="range" id="sa-rot" min="90" max="1080" step="30" value="360" data-suffix="°" /><output for="sa-rot"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-parallax">
+          <header class="demo__head"><span class="demo__tag">AN·10</span><h3>Parallax scrolling</h3><p>Cinco capas a distintas velocidades crean profundidad al desplazarse dentro del paisaje.</p></header>
+          <div class="demo__stage stage-parallax">
+            <div class="scroller" id="px-scroller" tabindex="0" aria-label="Paisaje con parallax desplazable">
+              <div class="px-world" id="px-world">
+                <div class="px-layer" data-depth="0.1"><div class="px-sun"></div></div>
+                <div class="px-layer" data-depth="0.25"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 140 L60 90 L110 120 L180 60 L250 110 L320 70 L400 120 V200 H0Z" fill="var(--px-1)" /></svg></div>
+                <div class="px-layer" data-depth="0.45"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 160 L50 120 L120 150 L190 100 L260 145 L330 110 L400 150 V200 H0Z" fill="var(--px-2)" /></svg></div>
+                <div class="px-layer px-title" data-depth="0.6"><span>PROFUNDIDAD</span></div>
+                <div class="px-layer" data-depth="0.85"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 180 Q100 140 200 175 T400 170 V200 H0Z" fill="var(--px-3)" /></svg></div>
+              </div>
+              <div class="px-spacer"></div>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Profundidad</span><input type="range" id="px-depth" min="0" max="2" step="0.05" value="1" data-suffix="×" /><output for="px-depth"></output></label>
+            <label class="switch"><input type="checkbox" id="px-invert" /><span class="switch__ui"></span><span>Invertir</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-reveal">
+          <header class="demo__head"><span class="demo__tag">AN·11</span><h3>Entrada al viewport</h3><p>IntersectionObserver revela elementos cuando entran al área visible del panel.</p></header>
+          <div class="demo__stage stage-reveal">
+            <div class="scroller" id="rv-scroller" tabindex="0" aria-label="Lista con revelado al entrar en vista"><ul class="rv-list" id="rv-list"></ul></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Efecto</span><select id="rv-effect"><option value="up">Subir</option><option value="scale">Escala</option><option value="rotate">Rotar</option><option value="blur">Desenfoque</option><option value="side">Lateral alterno</option></select></label>
+            <label class="ctl"><span>Umbral</span><input type="range" id="rv-threshold" min="0" max="1" step="0.05" value="0.35" /><output for="rv-threshold"></output></label>
+            <label class="switch"><input type="checkbox" id="rv-repeat" checked /><span class="switch__ui"></span><span>Repetir al salir</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-sectrans">
+          <header class="demo__head"><span class="demo__tag">AN·12</span><h3>Transiciones entre secciones</h3><p>Cambia de escena con máscaras clip-path animadas: círculo desde el clic, barrido, cortina, diagonal o persiana.</p></header>
+          <div class="demo__stage stage-sectrans" id="st-stage">
+            <div class="st-scene is-active" data-scene="0"><h4>Escena Alfa</h4><p>Toca el escenario para pasar a la siguiente.</p></div>
+            <div class="st-scene" data-scene="1"><h4>Escena Beta</h4><p>La máscara nace donde hiciste clic.</p></div>
+            <div class="st-scene" data-scene="2"><h4>Escena Gamma</h4><p>Cinco estrategias, una misma API.</p></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Transición</span><select id="st-type"><option value="circle">Círculo</option><option value="wipe">Barrido</option><option value="curtain">Cortina</option><option value="diagonal">Diagonal</option><option value="blinds">Persiana</option></select></label>
+            <label class="ctl"><span>Duración</span><input type="range" id="st-dur" min="300" max="2000" step="50" value="900" data-suffix="ms" /><output for="st-dur"></output></label>
+            <div class="btn-row"><button class="btn btn--sm btn--ghost" id="st-prev" type="button">Anterior</button><button class="btn btn--sm btn--primary" id="st-next" type="button">Siguiente</button></div>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 03 CURSOR ============ -->
+    <section class="lab" id="cursor" aria-labelledby="t-cursor">
+      <header class="lab__head reveal">
+        <p class="lab__index">03 / Cursor</p>
+        <h2 id="t-cursor">Laboratorio de cursor</h2>
+        <p class="lab__desc">Todo aquí usa Pointer Events, así que también responde al dedo en pantallas táctiles. El cursor personalizado global se activa solo en dispositivos con puntero fino.</p>
+      </header>
+      <div class="grid grid--cursor">
+        <article class="demo" id="demo-cursorstyle">
+          <header class="demo__head"><span class="demo__tag">CU·01</span><h3>Cursor personalizado</h3><p>Pasa sobre el escenario: el cursor global adopta el estilo elegido.</p></header>
+          <div class="demo__stage stage-cursorstyle" id="cs-stage" data-cursor="ring"><div class="cs-targets"><button class="cs-t" type="button" data-cursor-label="Ver">Ver</button><button class="cs-t" type="button" data-cursor-label="Abrir">Abrir</button><button class="cs-t" type="button" data-cursor-label="Arrastrar">Mover</button></div><p class="stage-note" id="cs-note">Estilo: anillo</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Estilo</span><select id="cs-style"><option value="ring">Anillo</option><option value="dot">Punto</option><option value="cross">Mira</option><option value="blend">Fusión (difference)</option><option value="label">Etiqueta</option></select></label>
+            <label class="ctl"><span>Tamaño</span><input type="range" id="cs-size" min="16" max="80" step="2" value="36" data-suffix="px" data-var="--cursor-size" data-target="html" /><output for="cs-size"></output></label>
+            <label class="switch"><input type="checkbox" data-setting="cursor" /><span class="switch__ui"></span><span>Cursor global</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-trail">
+          <header class="demo__head"><span class="demo__tag">CU·02</span><h3>Trailing effect</h3><p>Estela suavizada con splines a partir del historial del puntero.</p></header>
+          <div class="demo__stage stage-canvas"><canvas id="trail-canvas" aria-label="Lienzo de estela, mueve el puntero o el dedo"></canvas><p class="stage-hint">Mueve el puntero o arrastra el dedo</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Modo</span><select id="trail-mode"><option value="ribbon">Cinta</option><option value="dots">Puntos</option><option value="neon">Neón</option></select></label>
+            <label class="ctl"><span>Longitud</span><input type="range" id="trail-len" min="6" max="80" step="1" value="32" /><output for="trail-len"></output></label>
+            <label class="ctl"><span>Grosor</span><input type="range" id="trail-width" min="2" max="30" step="1" value="12" data-suffix="px" /><output for="trail-width"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-cparticles">
+          <header class="demo__head"><span class="demo__tag">CU·03</span><h3>Partículas al cursor</h3><p>Emisor con física de gravedad, arrastre y tres tipos de partícula.</p></header>
+          <div class="demo__stage stage-canvas"><canvas id="cp-canvas" aria-label="Lienzo de partículas, mueve el puntero"></canvas><p class="stage-hint">Mueve, arrastra o haz clic para una ráfaga</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Tipo</span><select id="cp-type"><option value="sparks">Chispas</option><option value="bubbles">Burbujas</option><option value="confetti">Confeti</option></select></label>
+            <label class="ctl"><span>Emisión</span><input type="range" id="cp-rate" min="1" max="12" step="1" value="4" /><output for="cp-rate"></output></label>
+            <label class="ctl"><span>Gravedad</span><input type="range" id="cp-grav" min="-400" max="800" step="20" value="300" /><output for="cp-grav"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-magnetic">
+          <header class="demo__head"><span class="demo__tag">CU·04</span><h3>Botones magnéticos</h3><p>Los botones son atraídos por el puntero dentro de un radio; la etiqueta se mueve con parallax interno.</p></header>
+          <div class="demo__stage stage-magnetic"><button class="btn btn--primary magnetic mag-demo" type="button"><span>Atraer</span></button><button class="btn btn--glass magnetic mag-demo" type="button"><span>Magnético</span></button><button class="mag-circle magnetic mag-demo" type="button" aria-label="Botón circular magnético"><svg aria-hidden="true"><use href="#i-arrow" /></svg></button></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Fuerza</span><input type="range" id="mag-strength" min="0" max="1" step="0.05" value="0.45" /><output for="mag-strength"></output></label>
+            <label class="ctl"><span>Radio</span><input type="range" id="mag-radius" min="40" max="200" step="5" value="110" data-suffix="px" /><output for="mag-radius"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-spotlight">
+          <header class="demo__head"><span class="demo__tag">CU·05</span><h3>Spotlight</h3><p>Una máscara radial revela el contenido oculto que sigue al puntero.</p></header>
+          <div class="demo__stage stage-spotlight" id="spot-stage"><div class="spot-hidden" aria-hidden="true"><span>LUZ</span><span>SOMBRA</span><span>SEÑAL</span><span>RUIDO</span><span>FORMA</span><span>VACÍO</span><span>RITMO</span><span>PULSO</span><span>ECO</span></div><div class="spot-mask" aria-hidden="true"></div><p class="stage-hint">Explora la oscuridad</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Radio</span><input type="range" id="spot-r" min="40" max="300" step="5" value="120" data-suffix="px" data-var="--spot-r" data-unit="px" /><output for="spot-r"></output></label>
+            <label class="ctl"><span>Suavidad</span><input type="range" id="spot-soft" min="0" max="90" step="5" value="45" data-suffix="%" data-var="--spot-soft" data-unit="%" /><output for="spot-soft"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-proximity">
+          <header class="demo__head"><span class="demo__tag">CU·06</span><h3>Hover por proximidad</h3><p>Cada celda calcula su distancia al puntero y reacciona en escala, color y elevación.</p></header>
+          <div class="demo__stage stage-proximity"><div class="prox-grid" id="prox-grid"></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Radio</span><input type="range" id="prox-r" min="40" max="260" step="10" value="130" data-suffix="px" /><output for="prox-r"></output></label>
+            <label class="ctl"><span>Fuerza</span><input type="range" id="prox-k" min="0" max="2" step="0.1" value="1" data-suffix="×" /><output for="prox-k"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-distort">
+          <header class="demo__head"><span class="demo__tag">CU·07</span><h3>Distorsión al pasar</h3><p>Filtro SVG feTurbulence + feDisplacementMap cuya intensidad depende de la velocidad del puntero.</p></header>
+          <div class="demo__stage stage-distort" id="distort-stage">
+            <svg class="sr-only-svg" aria-hidden="true"><filter id="f-distort" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="f-turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap id="f-disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+            <div class="distort-target" id="distort-target"><span>LÍQUIDO</span><div class="distort-stripes"></div></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Intensidad máx.</span><input type="range" id="distort-max" min="0" max="120" step="5" value="60" /><output for="distort-max"></output></label>
+            <label class="ctl"><span>Frecuencia</span><input type="range" id="distort-freq" min="0.002" max="0.06" step="0.002" value="0.012" /><output for="distort-freq"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-glowborder">
+          <header class="demo__head"><span class="demo__tag">CU·08</span><h3>Iluminación alrededor de elementos</h3><p>Un único listener alimenta coordenadas a cada tarjeta: el borde y la superficie se iluminan según la cercanía del puntero.</p></header>
+          <div class="demo__stage stage-glowborder" id="gb-stage">
+            <div class="gb-card"><h4>Latencia</h4><p>12 ms</p></div><div class="gb-card"><h4>Shaders</h4><p>5 activos</p></div><div class="gb-card"><h4>Partículas</h4><p>2 400</p></div><div class="gb-card"><h4>Capas</h4><p>7 niveles</p></div><div class="gb-card"><h4>Frames</h4><p>60 / s</p></div><div class="gb-card"><h4>Memoria</h4><p>Estable</p></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Radio de luz</span><input type="range" id="gb-r" min="80" max="500" step="10" value="260" data-suffix="px" data-var="--gb-r" data-unit="px" /><output for="gb-r"></output></label>
+            <label class="ctl ctl--color"><span>Color</span><input type="color" id="gb-color" value="#c6ff4a" /></label>
+            <label class="switch"><input type="checkbox" id="gb-surface" checked /><span class="switch__ui"></span><span>Iluminar superficie</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 04 TOUCH ============ -->
+    <section class="lab" id="touch" aria-labelledby="t-touch">
+      <header class="lab__head reveal">
+        <p class="lab__index">04 / Táctil</p>
+        <h2 id="t-touch">Laboratorio táctil y de gestos</h2>
+        <p class="lab__desc">Diseñado primero para el dedo: superficies con <code>touch-action</code> precisas, multitouch real y respuesta inmediata. Con ratón funcionan igual mediante arrastre.</p>
+      </header>
+      <div class="grid grid--touch">
+        <article class="demo" id="demo-ripple">
+          <header class="demo__head"><span class="demo__tag">TC·01</span><h3>Ripple al tocar</h3><p>Ondas que nacen exactamente en el punto de contacto, con soporte multitouch.</p></header>
+          <div class="demo__stage stage-ripple"><div class="ripple-pad ripple" id="ripple-pad" tabindex="0" role="button" aria-label="Superficie con ondas, toca en cualquier punto">Toca en cualquier punto</div><div class="btn-row"><button class="btn btn--primary ripple" type="button">Primario</button><button class="btn btn--glass ripple" type="button">Cristal</button></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Color</span><select id="ripple-color"><option value="accent">Acento</option><option value="light">Claro</option><option value="multi">Multicolor</option></select></label>
+            <label class="ctl"><span>Duración</span><input type="range" id="ripple-dur" min="250" max="1800" step="50" value="700" data-suffix="ms" /><output for="ripple-dur"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-press">
+          <header class="demo__head"><span class="demo__tag">TC·02</span><h3>Feedback al presionar</h3><p>Cuatro respuestas físicas: compresión, hundimiento 3D, sombra y mantener para confirmar.</p></header>
+          <div class="demo__stage stage-press">
+            <button class="press press--squash" type="button">Compresión</button>
+            <button class="press press--push" type="button">Hundir 3D</button>
+            <button class="press press--shadow" type="button">Sombra</button>
+            <button class="press press--hold" type="button" id="hold-btn"><span class="hold-fill"></span><span class="hold-label">Mantén para confirmar</span></button>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Escala al presionar</span><input type="range" id="press-scale" min="0.8" max="1" step="0.01" value="0.92" data-var="--press-scale" /><output for="press-scale"></output></label>
+            <label class="ctl"><span>Tiempo de mantener</span><input type="range" id="hold-time" min="400" max="3000" step="100" value="1200" data-suffix="ms" /><output for="hold-time"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-haptic">
+          <header class="demo__head"><span class="demo__tag">TC·03</span><h3>Respuesta táctil</h3><p>Onda de choque visual + Vibration API solo si el dispositivo la soporta. Nunca se finge una vibración física.</p></header>
+          <div class="demo__stage stage-haptic">
+            <div class="haptic-grid"><button class="haptic" type="button" data-pattern="tap">Toque</button><button class="haptic" type="button" data-pattern="double">Doble</button><button class="haptic" type="button" data-pattern="success">Éxito</button><button class="haptic" type="button" data-pattern="error">Error</button></div>
+            <p class="haptic-status" id="haptic-status" role="status">Comprobando Vibration API…</p>
+          </div>
+          <div class="demo__controls">
+            <label class="switch"><input type="checkbox" id="haptic-vibrate" checked /><span class="switch__ui"></span><span>Usar vibración real si existe</span></label>
+            <label class="ctl"><span>Intensidad visual</span><input type="range" id="haptic-k" min="0.2" max="2" step="0.1" value="1" data-suffix="×" data-var="--haptic-k" /><output for="haptic-k"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-touchtilt">
+          <header class="demo__head"><span class="demo__tag">TC·04</span><h3>Inclinación interactiva</h3><p>Arrastra sobre la tarjeta o activa el giroscopio en móviles compatibles.</p></header>
+          <div class="demo__stage stage-touchtilt"><div class="tt-card" id="tt-card"><div class="tt-shine"></div><span class="tt-chip"></span><p class="tt-num">4096 · 2026 · LAB</p><p class="tt-name">TARJETA TÁCTIL</p></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Ángulo máx.</span><input type="range" id="tt-max" min="5" max="40" step="1" value="18" data-suffix="°" /><output for="tt-max"></output></label>
+            <button class="btn btn--sm btn--ghost" id="tt-gyro" type="button">Activar giroscopio</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-swipe">
+          <header class="demo__head"><span class="demo__tag">TC·05</span><h3>Swipe entre tarjetas</h3><p>Desliza para descartar o aceptar. La pila responde con rotación, opacidad e inercia.</p></header>
+          <div class="demo__stage stage-swipe"><div class="swipe-stack" id="swipe-stack"></div><p class="swipe-result" id="swipe-result" role="status"></p></div>
+          <div class="demo__controls">
+            <div class="btn-row"><button class="btn btn--sm btn--ghost" id="swipe-no" type="button">Descartar</button><button class="btn btn--sm btn--primary" id="swipe-yes" type="button">Aceptar</button></div>
+            <label class="ctl"><span>Umbral</span><input type="range" id="swipe-th" min="40" max="200" step="10" value="100" data-suffix="px" /><output for="swipe-th"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-carousel">
+          <header class="demo__head"><span class="demo__tag">TC·06</span><h3>Carrusel táctil</h3><p>Arrastre con inercia, fricción configurable y ajuste magnético a cada diapositiva. También funciona con flechas del teclado.</p></header>
+          <div class="demo__stage stage-carousel">
+            <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Carrusel táctil"><div class="carousel__track" id="carousel-track"></div></div>
+            <div class="carousel__nav"><button class="icon-btn" id="car-prev" type="button" aria-label="Anterior"><svg style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-arrow" /></svg></button><div class="carousel__dots" id="car-dots"></div><button class="icon-btn" id="car-next" type="button" aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-arrow" /></svg></button></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Fricción</span><input type="range" id="car-friction" min="0.8" max="0.98" step="0.01" value="0.92" /><output for="car-friction"></output></label>
+            <label class="switch"><input type="checkbox" id="car-snap" checked /><span class="switch__ui"></span><span>Ajuste magnético</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-drag">
+          <header class="demo__head"><span class="demo__tag">TC·07</span><h3>Gestos de arrastre</h3><p>Arrastra las fichas: inercia, rebote en los bordes y zona de destino que reacciona.</p></header>
+          <div class="demo__stage stage-drag" id="drag-area"><div class="drop-zone" id="drop-zone"><span>Suelta aquí</span><b id="drop-count">0</b></div></div>
+          <div class="demo__controls">
+            <label class="switch"><input type="checkbox" id="drag-inertia" checked /><span class="switch__ui"></span><span>Inercia</span></label>
+            <label class="switch"><input type="checkbox" id="drag-grid" /><span class="switch__ui"></span><span>Ajustar a rejilla</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-touchfield">
+          <header class="demo__head"><span class="demo__tag">TC·08</span><h3>Campo reactivo multitouch</h3><p>Cada dedo deforma la malla de puntos; los puntos regresan con un resorte.</p></header>
+          <div class="demo__stage stage-canvas stage-touchfield"><canvas id="tf-canvas" aria-label="Malla reactiva, toca con uno o varios dedos"></canvas><p class="stage-badge" id="tf-count">0 contactos</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Radio</span><input type="range" id="tf-r" min="30" max="200" step="5" value="90" data-suffix="px" /><output for="tf-r"></output></label>
+            <label class="ctl"><span>Resorte</span><input type="range" id="tf-k" min="0.02" max="0.3" step="0.01" value="0.08" /><output for="tf-k"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-select">
+          <header class="demo__head"><span class="demo__tag">TC·09</span><h3>Feedback de selección</h3><p>Chips, tarjetas de opción e interruptores con trazos SVG animados y estado accesible.</p></header>
+          <div class="demo__stage stage-select">
+            <div class="chips" id="sel-chips" role="group" aria-label="Intereses">
+              <button type="button" class="sel-chip" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check" /></svg>Canvas</button><button type="button" class="sel-chip" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check" /></svg>WebGL</button><button type="button" class="sel-chip" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check" /></svg>SVG</button><button type="button" class="sel-chip" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check" /></svg>CSS</button><button type="button" class="sel-chip" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check" /></svg>Audio</button>
+            </div>
+            <fieldset class="opt-cards" id="sel-plans"><legend class="sr-only">Plan</legend>
+              <label class="opt-card"><input type="radio" name="plan" value="a" checked /><span><b>Básico</b><small>2 efectos</small></span></label>
+              <label class="opt-card"><input type="radio" name="plan" value="b" /><span><b>Pro</b><small>20 efectos</small></span></label>
+              <label class="opt-card"><input type="radio" name="plan" value="c" /><span><b>Lab</b><small>Todos</small></span></label>
+            </fieldset>
+            <p class="sel-summary" id="sel-summary" role="status"></p>
+          </div>
+          <div class="demo__controls">
+            <label class="switch"><input type="checkbox" id="sel-multi" checked /><span class="switch__ui"></span><span>Selección múltiple</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 CARDS ============ -->
+    <section class="lab" id="cards" aria-labelledby="t-cards">
+      <header class="lab__head reveal">
+        <p class="lab__index">05 / Tarjetas</p>
+        <h2 id="t-cards">Galería de tarjetas interactivas</h2>
+        <p class="lab__desc">Once materiales y comportamientos distintos. En táctil, la inclinación responde al arrastre y los estados ocultos se revelan al tocar.</p>
+      </header>
+      <div class="grid grid--cards">
+        <article class="demo demo--card" id="card-tilt">
+          <header class="demo__head"><span class="demo__tag">CD·01</span><h3>3D Tilt</h3><p>Rotación en perspectiva con reflejo especular.</p></header>
+          <div class="demo__stage stage-card"><div class="fx-card tilt-card" data-tilt><div class="tilt-glare"></div><span class="fx-kicker">Perspectiva</span><strong>1200px</strong><p>Inclina con el puntero o el dedo</p></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Ángulo</span><input type="range" id="tilt-max" min="4" max="35" step="1" value="15" data-suffix="°" /><output for="tilt-max"></output></label><label class="switch"><input type="checkbox" id="tilt-glare" checked /><span class="switch__ui"></span><span>Reflejo</span></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-glass">
+          <header class="demo__head"><span class="demo__tag">CD·02</span><h3>Glass</h3><p>backdrop-filter sobre formas en movimiento.</p></header>
+          <div class="demo__stage stage-card stage-glass"><i class="g-blob g-blob--a"></i><i class="g-blob g-blob--b"></i><i class="g-blob g-blob--c"></i><div class="fx-card glass-card"><span class="fx-kicker">Cristal</span><strong>Translúcido</strong><p>Desenfoque, saturación y borde de luz</p></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Desenfoque</span><input type="range" id="glass-blur" min="0" max="40" step="1" value="16" data-suffix="px" data-var="--gl-blur" data-unit="px" /><output for="glass-blur"></output></label><label class="ctl"><span>Opacidad</span><input type="range" id="glass-op" min="0" max="0.5" step="0.01" value="0.12" data-var="--gl-op" /><output for="glass-op"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-neon">
+          <header class="demo__head"><span class="demo__tag">CD·03</span><h3>Neon</h3><p>Tubo de luz multicapa con parpadeo opcional.</p></header>
+          <div class="demo__stage stage-card stage-neon"><div class="fx-card neon-card" id="neon-card"><span class="fx-kicker">Señal</span><strong class="neon-text">ABIERTO</strong><p>24 / 7</p></div></div>
+          <div class="demo__controls"><label class="ctl ctl--color"><span>Color</span><input type="color" id="neon-color" value="#ff3fa4" data-var="--neon" /></label><label class="switch"><input type="checkbox" id="neon-flicker" checked /><span class="switch__ui"></span><span>Parpadeo</span></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-holo">
+          <header class="demo__head"><span class="demo__tag">CD·04</span><h3>Holographic</h3><p>Lámina iridiscente que cambia con el ángulo.</p></header>
+          <div class="demo__stage stage-card"><div class="fx-card holo-card" data-tilt data-holo><div class="holo-foil"></div><div class="holo-sparkle"></div><span class="fx-kicker">Edición limitada</span><strong>HOLO · 01</strong><p>Mueve para ver el espectro</p></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Intensidad</span><input type="range" id="holo-k" min="0" max="1" step="0.05" value="0.7" data-var="--holo-k" /><output for="holo-k"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-gborder">
+          <header class="demo__head"><span class="demo__tag">CD·05</span><h3>Gradient Border</h3><p>Borde degradado real con máscara, sin imágenes.</p></header>
+          <div class="demo__stage stage-card"><div class="fx-card gborder-card"><span class="fx-kicker">Borde</span><strong>Degradado</strong><p>mask-composite: exclude</p></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Grosor</span><input type="range" id="gb-w" min="1" max="8" step="0.5" value="2" data-suffix="px" data-var="--bw" data-unit="px" /><output for="gb-w"></output></label><label class="ctl"><span>Ángulo</span><input type="range" id="gb-angle" min="0" max="360" step="5" value="135" data-suffix="°" data-var="--ba" data-unit="deg" /><output for="gb-angle"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-aborder">
+          <header class="demo__head"><span class="demo__tag">CD·06</span><h3>Animated Border</h3><p>Haz de luz que recorre el perímetro.</p></header>
+          <div class="demo__stage stage-card"><div class="fx-card aborder-card" id="aborder-card" data-style="spin"><span class="fx-kicker">Perímetro</span><strong>En órbita</strong><p>Gradiente cónico rotando</p></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Estilo</span><select id="aborder-style"><option value="spin">Haz giratorio</option><option value="dash">Trazo discontinuo</option><option value="pulse">Pulso</option></select></label><label class="ctl"><span>Ciclo</span><input type="range" id="aborder-speed" min="1" max="10" step="0.5" value="4" data-suffix="s" data-var="--ab-dur" data-unit="s" /><output for="aborder-speed"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-depth">
+          <header class="demo__head"><span class="demo__tag">CD·07</span><h3>Depth Card</h3><p>Capas con translateZ que se separan al inclinar.</p></header>
+          <div class="demo__stage stage-card"><div class="fx-card depth-card" data-tilt><div class="depth-l depth-l--1"></div><div class="depth-l depth-l--2"></div><div class="depth-l depth-l--3"><span class="fx-kicker">Capas</span><strong>Z-axis</strong></div><div class="depth-l depth-l--4"><span class="depth-badge">3D</span></div></div></div>
+          <div class="demo__controls"><label class="ctl"><span>Profundidad</span><input type="range" id="depth-z" min="0" max="120" step="5" value="50" data-suffix="px" data-var="--dz" data-unit="px" /><output for="depth-z"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-flip">
+          <header class="demo__head"><span class="demo__tag">CD·08</span><h3>Flip Card</h3><p>Dos caras reales con backface-visibility.</p></header>
+          <div class="demo__stage stage-card"><button class="flip-card" id="flip-card" type="button" aria-pressed="false" aria-label="Girar tarjeta"><span class="flip-inner"><span class="flip-face flip-front"><span class="fx-kicker">Anverso</span><strong>Toca para girar</strong></span><span class="flip-face flip-back"><span class="fx-kicker">Reverso</span><strong>¡Hola!</strong><small>rotateY(180deg)</small></span></span></button></div>
+          <div class="demo__controls"><label class="ctl"><span>Eje</span><select id="flip-axis"><option value="y">Horizontal (Y)</option><option value="x">Vertical (X)</option><option value="diag">Diagonal</option></select></label><label class="switch"><input type="checkbox" id="flip-hover" /><span class="switch__ui"></span><span>Girar al hover</span></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-expand">
+          <header class="demo__head"><span class="demo__tag">CD·09</span><h3>Expandable Card</h3><p>Técnica FLIP: la tarjeta crece hasta cubrir el escenario.</p></header>
+          <div class="demo__stage stage-card stage-expand" id="expand-stage"><button class="exp-card" id="exp-card" type="button" aria-expanded="false"><span class="fx-kicker">Informe</span><strong>Rendimiento Q4</strong><span class="exp-more"><span class="exp-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:65%"></i></span><span>Detalle completo: +18% de fluidez en móviles.</span></span></button></div>
+          <div class="demo__controls"><label class="ctl"><span>Curva</span><select id="exp-ease"><option value="cubic-bezier(.2,.9,.2,1)">Suave</option><option value="cubic-bezier(.34,1.56,.64,1)">Rebote</option><option value="linear">Lineal</option></select></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card" id="card-reveal">
+          <header class="demo__head"><span class="demo__tag">CD·10</span><h3>Hover Reveal</h3><p>Contenido oculto al hover, al foco o al tocar.</p></header>
+          <div class="demo__stage stage-card"><button class="reveal-card" id="reveal-card" data-style="slide" type="button" aria-pressed="false"><span class="rc-front"><span class="fx-kicker">Secreto</span><strong>¿Qué hay detrás?</strong></span><span class="rc-back"><strong>Microinteracción</strong><small>Revelado con clip-path y transform</small></span></button></div>
+          <div class="demo__controls"><label class="ctl"><span>Revelado</span><select id="reveal-style"><option value="slide">Deslizar</option><option value="circle">Círculo</option><option value="blur">Desenfoque</option></select></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+
+        <article class="demo demo--card demo--wide-card" id="card-light">
+          <header class="demo__head"><span class="demo__tag">CD·11</span><h3>Iluminación dinámica</h3><p>El puntero es una fuente de luz: cada bloque proyecta una sombra calculada en sentido opuesto.</p></header>
+          <div class="demo__stage stage-card stage-light" id="light-stage"><div class="light-src" id="light-src"></div><div class="lit-block" style="--x:22%;--y:35%">A</div><div class="lit-block" style="--x:50%;--y:60%">B</div><div class="lit-block" style="--x:78%;--y:38%">C</div></div>
+          <div class="demo__controls"><label class="ctl"><span>Altura de luz</span><input type="range" id="light-h" min="0.2" max="2" step="0.05" value="0.8" /><output for="light-h"></output></label><label class="ctl"><span>Dureza</span><input type="range" id="light-soft" min="0" max="40" step="1" value="14" data-suffix="px" /><output for="light-soft"></output></label><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 06 BACKGROUNDS ============ -->
+    <section class="lab" id="backgrounds" aria-labelledby="t-bg">
+      <header class="lab__head reveal">
+        <p class="lab__index">06 / Fondos</p>
+        <h2 id="t-bg">Laboratorio de fondos animados</h2>
+        <p class="lab__desc">Once motores de fondo en Canvas 2D, cada uno con su propio algoritmo. Ajusta parámetros en vivo y aplica cualquiera como fondo ambiental de toda la página.</p>
+      </header>
+      <article class="demo demo--hero" id="demo-bg">
+        <header class="demo__head"><span class="demo__tag">BG·01–11</span><h3 id="bg-title">Mesh Gradient</h3><p id="bg-desc">Gradientes radiales en deriva que se mezclan como una malla de color.</p></header>
+        <div class="demo__stage stage-bg"><canvas id="bg-canvas" aria-label="Fondo animado interactivo"></canvas><div class="bg-overlay-card"><span class="fx-kicker">Modo activo</span><strong id="bg-mode-label">mesh</strong></div></div>
+        <div class="demo__controls demo__controls--bg">
+          <div class="seg seg--wrap" role="group" aria-label="Tipo de fondo" id="bg-modes">
+            <button type="button" data-mode="mesh" aria-pressed="true">Mesh</button>
+            <button type="button" data-mode="aurora" aria-pressed="false">Aurora</button>
+            <button type="button" data-mode="particles" aria-pressed="false">Partículas</button>
+            <button type="button" data-mode="constellation" aria-pressed="false">Conexiones</button>
+            <button type="button" data-mode="starfield" aria-pressed="false">Starfield</button>
+            <button type="button" data-mode="noise" aria-pressed="false">Ruido</button>
+            <button type="button" data-mode="grid" aria-pressed="false">Grid</button>
+            <button type="button" data-mode="waves" aria-pressed="false">Ondas</button>
+            <button type="button" data-mode="bubbles" aria-pressed="false">Burbujas</button>
+            <button type="button" data-mode="lights" aria-pressed="false">Luz y sombra</button>
+            <button type="button" data-mode="reactive" aria-pressed="false">Reactivo</button>
+          </div>
+          <label class="ctl"><span>Velocidad</span><input type="range" id="bg-speed" min="0" max="3" step="0.1" value="1" data-suffix="×" /><output for="bg-speed"></output></label>
+          <label class="ctl"><span>Densidad</span><input type="range" id="bg-density" min="0.2" max="2" step="0.1" value="1" data-suffix="×" /><output for="bg-density"></output></label>
+          <label class="ctl"><span>Intensidad</span><input type="range" id="bg-intensity" min="0.2" max="1.5" step="0.05" value="1" /><output for="bg-intensity"></output></label>
+          <label class="ctl ctl--color"><span>Color A</span><input type="color" id="bg-c1" value="#c6ff4a" /></label>
+          <label class="ctl ctl--color"><span>Color B</span><input type="color" id="bg-c2" value="#3fd5ff" /></label>
+          <label class="switch"><input type="checkbox" id="bg-reactive" checked /><span class="switch__ui"></span><span>Reacciona al cursor</span></label>
+          <button class="btn btn--sm btn--glass" id="bg-apply" type="button">Usar como fondo de página</button>
+          <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 07 UI ============ -->
+    <section class="lab" id="ui" aria-labelledby="t-ui">
+      <header class="lab__head reveal">
+        <p class="lab__index">07 / Componentes UI</p>
+        <h2 id="t-ui">Showcase de componentes</h2>
+        <p class="lab__desc">Componentes funcionales con estados completos, navegación por teclado y transiciones que explican lo que ocurre.</p>
+      </header>
+      <div class="grid grid--ui">
+        <article class="demo" id="demo-notify">
+          <header class="demo__head"><span class="demo__tag">UI·01</span><h3>Notificaciones</h3><p>Centro de notificaciones con pila animada, autodescarte y deslizar para cerrar.</p></header>
+          <div class="demo__stage stage-notify"><div class="notify-bar"><span>Centro</span><button class="bell" id="bell" type="button" aria-label="Notificaciones"><svg aria-hidden="true"><use href="#i-bell" /></svg><b id="bell-count">0</b></button></div><ul class="notify-list" id="notify-list" aria-live="polite"></ul></div>
+          <div class="demo__controls">
+            <div class="btn-row btn-row--wrap"><button class="btn btn--sm btn--ghost" data-notify="success" type="button">Éxito</button><button class="btn btn--sm btn--ghost" data-notify="info" type="button">Info</button><button class="btn btn--sm btn--ghost" data-notify="warn" type="button">Aviso</button><button class="btn btn--sm btn--ghost" data-notify="error" type="button">Error</button></div>
+            <label class="ctl"><span>Autodescarte</span><input type="range" id="notify-dur" min="1500" max="10000" step="500" value="5000" data-suffix="ms" /><output for="notify-dur"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-toast">
+          <header class="demo__head"><span class="demo__tag">UI·02</span><h3>Toast messages</h3><p>Toasts globales con posición configurable, barra de tiempo, pausa al hover y acción de deshacer.</p></header>
+          <div class="demo__stage stage-toast"><div class="toast-preview" id="toast-preview" aria-hidden="true"><i data-pos="top-left"></i><i data-pos="top-center"></i><i data-pos="top-right"></i><i data-pos="bottom-left"></i><i data-pos="bottom-center"></i><i data-pos="bottom-right"></i></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Posición</span><select id="toast-pos"><option value="bottom-right">Abajo derecha</option><option value="bottom-center">Abajo centro</option><option value="bottom-left">Abajo izquierda</option><option value="top-right">Arriba derecha</option><option value="top-center">Arriba centro</option><option value="top-left">Arriba izquierda</option></select></label>
+            <label class="ctl"><span>Tipo</span><select id="toast-type"><option value="info">Info</option><option value="success">Éxito</option><option value="undo">Con deshacer</option><option value="promise">Promesa</option></select></label>
+            <button class="btn btn--sm btn--primary" id="toast-fire" type="button">Lanzar toast</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-modal">
+          <header class="demo__head"><span class="demo__tag">UI·03</span><h3>Modales con transición</h3><p>&lt;dialog&gt; nativo con trampa de foco, Escape y cinco transiciones de entrada.</p></header>
+          <div class="demo__stage stage-modal"><button class="btn btn--primary" id="modal-open" type="button">Abrir modal</button></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Transición</span><select id="modal-type"><option value="origin">Desde el botón</option><option value="scale">Escala</option><option value="slide">Deslizar</option><option value="flip">Flip 3D</option><option value="blur">Desenfoque</option></select></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-dropdown">
+          <header class="demo__head"><span class="demo__tag">UI·04</span><h3>Menú desplegable</h3><p>Navegable con flechas, Enter y Escape; tres estilos de apertura.</p></header>
+          <div class="demo__stage stage-dropdown">
+            <div class="dropdown" id="dropdown">
+              <button class="btn btn--glass dd-trigger" id="dd-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-menu"><span id="dd-value">Elegir acción</span><svg aria-hidden="true"><use href="#i-chev" /></svg></button>
+              <ul class="dd-menu" id="dd-menu" role="menu" aria-labelledby="dd-trigger">
+                <li role="none"><button role="menuitem" type="button" tabindex="-1">Duplicar efecto</button></li>
+                <li role="none"><button role="menuitem" type="button" tabindex="-1">Exportar CSS</button></li>
+                <li role="none"><button role="menuitem" type="button" tabindex="-1">Compartir enlace</button></li>
+                <li role="none"><button role="menuitem" type="button" tabindex="-1">Archivar</button></li>
+              </ul>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Apertura</span><select id="dd-style"><option value="scale">Escala desde origen</option><option value="slide">Deslizar</option><option value="stagger">Escalonado</option></select></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-sidebar">
+          <header class="demo__head"><span class="demo__tag">UI·05</span><h3>Sidebar interactiva</h3><p>Barra lateral colapsable con indicador deslizante y contenido que se adapta.</p></header>
+          <div class="demo__stage stage-sidebar">
+            <div class="app-shell" id="app-shell">
+              <nav class="app-side" aria-label="Navegación de ejemplo">
+                <button class="app-toggle" id="side-toggle" type="button" aria-label="Colapsar barra lateral" aria-expanded="true"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+                <span class="side-indicator" id="side-ind"></span>
+                <button class="side-item is-active" type="button" data-view="Inicio"><svg aria-hidden="true"><use href="#i-home" /></svg><span>Inicio</span></button>
+                <button class="side-item" type="button" data-view="Proyectos"><svg aria-hidden="true"><use href="#i-grid" /></svg><span>Proyectos</span></button>
+                <button class="side-item" type="button" data-view="Métricas"><svg aria-hidden="true"><use href="#i-chart" /></svg><span>Métricas</span></button>
+                <button class="side-item" type="button" data-view="Perfil"><svg aria-hidden="true"><use href="#i-user" /></svg><span>Perfil</span></button>
+              </nav>
+              <div class="app-main"><p class="fx-kicker">Vista</p><h4 id="side-view">Inicio</h4><div class="app-skel"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="switch"><input type="checkbox" id="side-overlay" /><span class="switch__ui"></span><span>Modo superpuesto</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-tabs">
+          <header class="demo__head"><span class="demo__tag">UI·06</span><h3>Tabs animadas</h3><p>Indicador que se desliza y contenido con dirección según la pestaña elegida.</p></header>
+          <div class="demo__stage stage-tabs">
+            <div class="tabs" id="tabs" data-style="pill">
+              <div class="tabs__list" role="tablist" aria-label="Pestañas de ejemplo"><span class="tabs__ind" id="tabs-ind"></span>
+                <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">Diseño</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">Movimiento</button><button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">Código</button>
+              </div>
+              <div class="tabs__panels">
+                <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0"><h4>Diseño</h4><p>Tokens, contraste y jerarquía antes de cualquier efecto.</p></div>
+                <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><h4>Movimiento</h4><p>Curvas de easing que comunican peso y causa.</p></div>
+                <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><h4>Código</h4><p>Módulos ES, un solo bucle rAF y cero bloqueos.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Estilo</span><select id="tabs-style"><option value="pill">Píldora</option><option value="underline">Subrayado</option></select></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-accordion">
+          <header class="demo__head"><span class="demo__tag">UI·07</span><h3>Acordeón</h3><p>Altura animada con grid-template-rows: sin medir alturas en JavaScript.</p></header>
+          <div class="demo__stage stage-accordion">
+            <div class="accordion" id="accordion">
+              <div class="acc-item"><h4><button type="button" aria-expanded="true" aria-controls="acc-1" id="acc-h1">¿Funciona en móviles?<svg aria-hidden="true"><use href="#i-chev" /></svg></button></h4><div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-h1"><div><p>Sí. Cada demo se diseñó para el tacto primero y se probó a 375 px.</p></div></div></div>
+              <div class="acc-item"><h4><button type="button" aria-expanded="false" aria-controls="acc-2" id="acc-h2">¿Respeta reduced motion?<svg aria-hidden="true"><use href="#i-chev" /></svg></button></h4><div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-h2"><div><p>Sí. La preferencia del sistema pausa animaciones y puedes alternarla en el panel.</p></div></div></div>
+              <div class="acc-item"><h4><button type="button" aria-expanded="false" aria-controls="acc-3" id="acc-h3">¿Qué dependencias usa?<svg aria-hidden="true"><use href="#i-chev" /></svg></button></h4><div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-h3"><div><p>Solo Three.js, cargado bajo demanda. Todo lo demás es plataforma web.</p></div></div></div>
+            </div>
+          </div>
+          <div class="demo__controls">
+            <label class="switch"><input type="checkbox" id="acc-multi" /><span class="switch__ui"></span><span>Abrir varios</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-progress">
+          <header class="demo__head"><span class="demo__tag">UI·08</span><h3>Progress bars</h3><p>Lineal, rayada, circular y por pasos, sincronizadas al mismo valor.</p></header>
+          <div class="demo__stage stage-progress">
+            <div class="pbar" role="progressbar" aria-label="Progreso lineal" aria-valuemin="0" aria-valuemax="100" id="pb-linear"><span></span></div>
+            <div class="pbar pbar--striped" aria-hidden="true" id="pb-striped"><span></span></div>
+            <div class="pb-row"><div class="pring" id="pb-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="pr-track" /><circle cx="24" cy="24" r="20" class="pr-bar" /></svg><b id="pb-num">0%</b></div>
+            <ol class="steps" id="pb-steps" aria-label="Pasos"><li>Carga</li><li>Proceso</li><li>Render</li><li>Listo</li></ol></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Valor</span><input type="range" id="pb-value" min="0" max="100" step="1" value="35" data-suffix="%" /><output for="pb-value"></output></label>
+            <label class="switch"><input type="checkbox" id="pb-indet" /><span class="switch__ui"></span><span>Indeterminado</span></label>
+            <button class="btn btn--sm btn--primary" id="pb-sim" type="button">Simular carga</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-loaders">
+          <header class="demo__head"><span class="demo__tag">UI·09</span><h3>Loaders personalizados</h3><p>Seis loaders únicos en CSS puro, accesibles con role="status".</p></header>
+          <div class="demo__stage stage-loaders" role="status" aria-label="Cargando (demostración)">
+            <span class="ld ld-orbit"><i></i><i></i></span><span class="ld ld-bars"><i></i><i></i><i></i><i></i><i></i></span><span class="ld ld-morph"></span><span class="ld ld-dots"><i></i><i></i><i></i></span><span class="ld ld-ring"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" /></svg></span><span class="ld ld-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Tamaño</span><input type="range" id="ld-size" min="24" max="72" step="2" value="44" data-suffix="px" data-var="--ld" data-unit="px" /><output for="ld-size"></output></label>
+            <label class="ctl"><span>Ritmo</span><input type="range" id="ld-speed" min="0.3" max="3" step="0.1" value="1" data-suffix="×" data-var="--ld-k" /><output for="ld-speed"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-skeleton">
+          <header class="demo__head"><span class="demo__tag">UI·10</span><h3>Skeleton loading</h3><p>Placeholder con shimmer que se transforma en el contenido real.</p></header>
+          <div class="demo__stage stage-skeleton"><div class="sk-card" id="sk-card" aria-busy="true"><div class="sk-avatar"></div><div class="sk-lines"><i></i><i></i><i></i></div><div class="sk-content"><span class="sk-real-avatar">EL</span><div><strong>Effect Lab</strong><p>Publicó 3 nuevos shaders y un motor de partículas.</p></div></div></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Retardo</span><input type="range" id="sk-delay" min="300" max="4000" step="100" value="1600" data-suffix="ms" /><output for="sk-delay"></output></label>
+            <button class="btn btn--sm btn--primary" id="sk-reload" type="button">Recargar</button>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-tooltip">
+          <header class="demo__head"><span class="demo__tag">UI·11</span><h3>Tooltips</h3><p>Aparecen con hover, foco o pulsación larga en táctil; se reposicionan si no caben.</p></header>
+          <div class="demo__stage stage-tooltip"><button class="btn btn--ghost btn--sm" type="button" data-tip="Arriba" data-pos="top">Arriba</button><button class="btn btn--ghost btn--sm" type="button" data-tip="A la derecha" data-pos="right">Derecha</button><button class="btn btn--ghost btn--sm" type="button" data-tip="Abajo, con más texto explicativo" data-pos="bottom">Abajo</button><button class="btn btn--ghost btn--sm" type="button" data-tip="Izquierda" data-pos="left">Izquierda</button></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Retardo</span><input type="range" id="tip-delay" min="0" max="800" step="50" value="150" data-suffix="ms" /><output for="tip-delay"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-fancybtn">
+          <header class="demo__head"><span class="demo__tag">UI·12</span><h3>Botones con efectos</h3><p>Seis botones con comportamientos únicos: brillo, relleno líquido, trazo, glitch, confeti y estado de carga.</p></header>
+          <div class="demo__stage stage-fancybtn">
+            <button class="fb fb-shine" type="button">Brillo</button>
+            <button class="fb fb-liquid" type="button"><span>Líquido</span></button>
+            <button class="fb fb-draw" type="button"><svg aria-hidden="true" preserveAspectRatio="none"><rect x="1" y="1" rx="12" pathLength="100" /></svg><span>Trazo</span></button>
+            <button class="fb fb-glitch" type="button" data-text="Glitch">Glitch</button>
+            <button class="fb fb-confetti" type="button" id="fb-confetti">Confeti</button>
+            <button class="fb fb-load" type="button" id="fb-load"><span class="fb-load__label">Enviar</span><span class="fb-load__spin" aria-hidden="true"></span><svg class="fb-load__ok" aria-hidden="true"><use href="#i-check" /></svg></button>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Brillo/Glow</span><input type="range" id="fb-glow" min="0" max="2" step="0.1" value="1" data-var="--fb-glow" data-suffix="×" /><output for="fb-glow"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo demo--wide" id="demo-sliders">
+          <header class="demo__head"><span class="demo__tag">UI·13</span><h3>Controles deslizantes</h3><p>Slider con burbuja de valor, rango doble, perilla rotatoria y slider con marcas. Todos accesibles por teclado.</p></header>
+          <div class="demo__stage stage-sliders">
+            <div class="sl-block"><span class="fx-kicker">Burbuja</span><div class="sl-bubble"><input type="range" id="sl-a" min="0" max="100" value="62" aria-label="Valor con burbuja" /><output id="sl-a-out" for="sl-a">62</output></div></div>
+            <div class="sl-block"><span class="fx-kicker">Rango doble</span><div class="sl-dual" id="sl-dual"><span class="sl-dual__fill"></span><input type="range" id="sl-lo" min="0" max="100" value="20" aria-label="Mínimo" /><input type="range" id="sl-hi" min="0" max="100" value="75" aria-label="Máximo" /></div><p class="sl-read" id="sl-dual-read">20 – 75</p></div>
+            <div class="sl-block"><span class="fx-kicker">Perilla</span><div class="knob" id="knob" role="slider" tabindex="0" aria-label="Perilla de volumen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="knob-track" cx="50" cy="50" r="40" pathLength="100" /><circle class="knob-arc" cx="50" cy="50" r="40" pathLength="100" /></svg><span class="knob-cap"><i></i></span><b id="knob-val">40</b></div></div>
+            <div class="sl-block"><span class="fx-kicker">Con marcas</span><input type="range" class="sl-ticks" id="sl-steps" min="0" max="4" step="1" value="2" list="sl-marks" aria-label="Nivel de calidad" /><div class="sl-labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div></div>
+          </div>
+          <div class="demo__controls">
+            <p class="ctl-note" id="sl-summary">Valores sincronizados en tiempo real.</p>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 08 3D / WEBGL ============ -->
+    <section class="lab" id="webgl" aria-labelledby="t-webgl">
+      <header class="lab__head reveal">
+        <p class="lab__index">08 / 3D y WebGL</p>
+        <h2 id="t-webgl">Demostraciones 3D y WebGL</h2>
+        <p class="lab__desc">Three.js se carga solo cuando te acercas a esta sección. Los shaders crudos usan WebGL directamente para mantener el peso al mínimo.</p>
+      </header>
+      <div class="grid grid--webgl">
+        <article class="demo demo--wide" id="demo-three">
+          <header class="demo__head"><span class="demo__tag">3D·01</span><h3>Three.js: núcleo deformable</h3><p>Icosaedro con desplazamiento de vértices por ruido en GLSL, anillo de partículas y material de cristal. Arrastra para orbitar.</p></header>
+          <div class="demo__stage stage-three"><canvas id="three-canvas" aria-label="Escena 3D interactiva, arrastra para rotar"></canvas><p class="stage-badge" id="three-status">Cargando Three.js…</p></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Distorsión</span><input type="range" id="three-dist" min="0" max="1.5" step="0.05" value="0.55" /><output for="three-dist"></output></label>
+            <label class="ctl"><span>Frecuencia</span><input type="range" id="three-freq" min="0.5" max="4" step="0.1" value="1.6" /><output for="three-freq"></output></label>
+            <label class="ctl"><span>Partículas</span><input type="range" id="three-count" min="200" max="6000" step="200" value="2400" /><output for="three-count"></output></label>
+            <label class="switch"><input type="checkbox" id="three-wire" /><span class="switch__ui"></span><span>Wireframe</span></label>
+            <label class="switch"><input type="checkbox" id="three-glass" checked /><span class="switch__ui"></span><span>Esfera de cristal</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-shader">
+          <header class="demo__head"><span class="demo__tag">3D·02</span><h3>Shader playground</h3><p>Cinco fragment shaders en WebGL puro. El puntero es un uniform.</p></header>
+          <div class="demo__stage stage-gl"><canvas id="shader-canvas" aria-label="Shader animado"></canvas></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Shader</span><select id="shader-preset"><option value="plasma">Plasma</option><option value="warp">Domain warp</option><option value="voronoi">Voronoi</option><option value="tunnel">Túnel</option><option value="julia">Julia</option></select></label>
+            <label class="ctl"><span>Escala</span><input type="range" id="shader-scale" min="0.3" max="3" step="0.05" value="1" /><output for="shader-scale"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-refract">
+          <header class="demo__head"><span class="demo__tag">3D·03</span><h3>Refracción</h3><p>Una lente esférica calculada en el shader refracta el texto con aberración cromática.</p></header>
+          <div class="demo__stage stage-gl"><canvas id="refract-canvas" aria-label="Lente de refracción, mueve el puntero"></canvas></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Índice (IOR)</span><input type="range" id="refract-ior" min="1" max="2.4" step="0.02" value="1.45" /><output for="refract-ior"></output></label>
+            <label class="ctl"><span>Aberración</span><input type="range" id="refract-ca" min="0" max="0.06" step="0.002" value="0.02" /><output for="refract-ca"></output></label>
+            <label class="ctl"><span>Radio</span><input type="range" id="refract-r" min="0.08" max="0.4" step="0.01" value="0.22" /><output for="refract-r"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-water">
+          <header class="demo__head"><span class="demo__tag">3D·04</span><h3>Simulación de ondas</h3><p>Ecuación de onda 2D en un campo de alturas. Toca o arrastra para perturbar el agua.</p></header>
+          <div class="demo__stage stage-canvas stage-water"><canvas id="water-canvas" aria-label="Superficie de agua simulada, toca para crear ondas"></canvas></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Amortiguación</span><input type="range" id="water-damp" min="0.9" max="0.995" step="0.005" value="0.975" /><output for="water-damp"></output></label>
+            <label class="switch"><input type="checkbox" id="water-rain" checked /><span class="switch__ui"></span><span>Lluvia</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-liquid">
+          <header class="demo__head"><span class="demo__tag">3D·05</span><h3>Distorsión líquida</h3><p>El rastro del puntero desplaza las coordenadas UV de una textura en el fragment shader.</p></header>
+          <div class="demo__stage stage-gl"><canvas id="liquid-canvas" aria-label="Distorsión líquida, mueve el puntero"></canvas></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Fuerza</span><input type="range" id="liquid-k" min="0" max="2" step="0.05" value="1" /><output for="liquid-k"></output></label>
+            <label class="ctl"><span>Persistencia</span><input type="range" id="liquid-decay" min="0.85" max="0.99" step="0.01" value="0.94" /><output for="liquid-decay"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-css3d">
+          <header class="demo__head"><span class="demo__tag">3D·06</span><h3>CSS 3D transforms</h3><p>Cubo y anillo construidos solo con transform-style: preserve-3d. Arrastra para rotar.</p></header>
+          <div class="demo__stage stage-css3d" id="c3d-stage"><div class="c3d-scene" id="c3d-scene" data-mode="cube"><div class="c3d-obj" id="c3d-obj"><span class="c3d-f">1</span><span class="c3d-f">2</span><span class="c3d-f">3</span><span class="c3d-f">4</span><span class="c3d-f">5</span><span class="c3d-f">6</span><span class="c3d-f">7</span><span class="c3d-f">8</span></div></div></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Forma</span><select id="c3d-mode"><option value="cube">Cubo</option><option value="ring">Anillo</option></select></label>
+            <label class="ctl"><span>Perspectiva</span><input type="range" id="c3d-persp" min="200" max="1600" step="20" value="700" data-suffix="px" data-var="--persp" data-unit="px" /><output for="c3d-persp"></output></label>
+            <label class="ctl"><span>Explosión</span><input type="range" id="c3d-explode" min="0" max="80" step="1" value="0" data-suffix="px" data-var="--explode" data-unit="px" /><output for="c3d-explode"></output></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-layers">
+          <header class="demo__head"><span class="demo__tag">3D·07</span><h3>Profundidad multicapa</h3><p>Seis planos con parallax al puntero, desenfoque de campo y niebla atmosférica.</p></header>
+          <div class="demo__stage stage-layers" id="layers-stage">
+            <div class="ly" data-z="0"><div class="ly-sky"></div></div>
+            <div class="ly" data-z="1"><div class="ly-moon"></div></div>
+            <div class="ly" data-z="2"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L70 140 L140 180 L220 110 L300 170 L400 120 V300 H0Z" fill="var(--ly-1)" /></svg></div>
+            <div class="ly" data-z="3"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 L90 180 L160 220 L250 170 L330 215 L400 190 V300 H0Z" fill="var(--ly-2)" /></svg></div>
+            <div class="ly" data-z="4"><div class="ly-fog"></div></div>
+            <div class="ly" data-z="5"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 270 Q60 235 120 262 T250 255 T400 250 V300 H0Z" fill="var(--ly-3)" /></svg></div>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Profundidad</span><input type="range" id="ly-depth" min="0" max="2" step="0.05" value="1" data-suffix="×" /><output for="ly-depth"></output></label>
+            <label class="switch"><input type="checkbox" id="ly-dof" checked /><span class="switch__ui"></span><span>Desenfoque de campo</span></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+
+        <article class="demo" id="demo-pagetrans">
+          <header class="demo__head"><span class="demo__tag">3D·08</span><h3>Transiciones de página</h3><p>Mini SPA con View Transitions API y elemento compartido. Usa Web Animations como respaldo.</p></header>
+          <div class="demo__stage stage-pagetrans">
+            <div class="mini-app" id="mini-app">
+              <nav class="mini-nav" aria-label="Páginas de ejemplo"><button type="button" data-page="0" aria-current="page">Galería</button><button type="button" data-page="1">Detalle</button><button type="button" data-page="2">Ajustes</button></nav>
+              <div class="mini-view" id="mini-view"></div>
+            </div>
+            <p class="stage-badge" id="vt-support"></p>
+          </div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Transición</span><select id="pt-type"><option value="morph">Morph compartido</option><option value="slide">Deslizar</option><option value="zoom">Zoom</option><option value="fade">Fundido</option></select></label>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+      </div>
+
+      <article class="demo demo--scrub" id="demo-scrub">
+        <header class="demo__head"><span class="demo__tag">3D·09</span><h3>Animación controlada por scroll</h3><p>Al desplazar la página a través de este bloque, el scroll actúa como línea de tiempo: trazo SVG, rotación 3D, contador y resaltado palabra a palabra.</p></header>
+        <div class="scrub-track" id="scrub-track">
+          <div class="scrub-sticky">
+            <div class="scrub-visual">
+              <svg viewBox="0 0 400 220" class="scrub-svg" aria-hidden="true"><path id="scrub-path" pathLength="1" d="M10 190 C 80 190, 90 40, 160 60 S 240 200, 290 120 S 360 20, 390 30" /></svg>
+              <div class="scrub-card" id="scrub-card"><span class="fx-kicker">Progreso</span><b id="scrub-num">0</b></div>
+            </div>
+            <p class="scrub-words" id="scrub-words">El scroll deja de ser navegación y se convierte en una línea de tiempo que el usuario controla con precisión, hacia delante y hacia atrás.</p>
+          </div>
+        </div>
+        <div class="demo__controls">
+          <label class="ctl"><span>Suavizado</span><input type="range" id="scrub-smooth" min="0.02" max="1" step="0.02" value="0.12" /><output for="scrub-smooth"></output></label>
+          <label class="ctl"><span>Rotación 3D</span><input type="range" id="scrub-rot" min="0" max="720" step="15" value="360" data-suffix="°" /><output for="scrub-rot"></output></label>
+          <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 09 PANEL ============ -->
+    <section class="lab" id="panel" aria-labelledby="t-panel">
+      <header class="lab__head reveal">
+        <p class="lab__index">09 / Personalización</p>
+        <h2 id="t-panel">Panel de personalización global</h2>
+        <p class="lab__desc">Estos controles afectan a todo el laboratorio a la vez: tema, color, velocidad global, intensidad, cristal, glow y sombras. La configuración se mantiene durante la sesión y puedes exportarla como JSON.</p>
+      </header>
+      <div class="panel-layout">
+        <form class="panel-form demo" id="global-panel" onsubmit="return false" aria-label="Ajustes globales">
+          <fieldset class="pf-group"><legend>Tema</legend>
+            <div class="theme-picker">
+              <label class="theme-opt" style="--sw:#c6ff4a;--sb:#07080a"><input type="radio" name="theme" value="phosphor" data-setting="theme" /><span>Phosphor</span></label>
+              <label class="theme-opt" style="--sw:#ff7a45;--sb:#0c0807"><input type="radio" name="theme" value="ember" data-setting="theme" /><span>Ember</span></label>
+              <label class="theme-opt" style="--sw:#5ee7ff;--sb:#060a0d"><input type="radio" name="theme" value="glacier" data-setting="theme" /><span>Glacier</span></label>
+              <label class="theme-opt" style="--sw:#2f6b00;--sb:#f2f1ea"><input type="radio" name="theme" value="daylight" data-setting="theme" /><span>Daylight</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pf-group"><legend>Color de acento</legend>
+            <div class="accent-row"><input type="color" id="pf-accent" data-setting="accent" aria-label="Color de acento personalizado" /><div class="swatches" id="swatches"><button type="button" style="--c:#c6ff4a" data-accent="#c6ff4a" aria-label="Lima"></button><button type="button" style="--c:#ff7a45" data-accent="#ff7a45" aria-label="Coral"></button><button type="button" style="--c:#5ee7ff" data-accent="#5ee7ff" aria-label="Cian"></button><button type="button" style="--c:#ffd23f" data-accent="#ffd23f" aria-label="Ámbar"></button><button type="button" style="--c:#ff4f8b" data-accent="#ff4f8b" aria-label="Magenta"></button><button type="button" style="--c:#7dffb3" data-accent="#7dffb3" aria-label="Menta"></button></div></div>
+          </fieldset>
+          <fieldset class="pf-group pf-ranges"><legend>Movimiento y materiales</legend>
+            <label class="ctl"><span>Velocidad global</span><input type="range" id="pf-speed" min="0.25" max="3" step="0.05" data-setting="speed" data-suffix="×" /><output for="pf-speed"></output></label>
+            <label class="ctl"><span>Intensidad</span><input type="range" id="pf-intensity" min="0" max="2" step="0.05" data-setting="intensity" data-suffix="×" /><output for="pf-intensity"></output></label>
+            <label class="ctl"><span>Blur del cristal</span><input type="range" id="pf-blur" min="0" max="40" step="1" data-setting="blur" data-suffix="px" /><output for="pf-blur"></output></label>
+            <label class="ctl"><span>Glow</span><input type="range" id="pf-glow" min="0" max="2" step="0.05" data-setting="glow" data-suffix="×" /><output for="pf-glow"></output></label>
+            <label class="ctl"><span>Sombras</span><input type="range" id="pf-shadow" min="0" max="2" step="0.05" data-setting="shadow" data-suffix="×" /><output for="pf-shadow"></output></label>
+          </fieldset>
+          <fieldset class="pf-group pf-switches"><legend>Capas y modos</legend>
+            <label class="switch"><input type="checkbox" data-setting="cursor" /><span class="switch__ui"></span><span>Cursor personalizado</span></label>
+            <label class="switch"><input type="checkbox" data-setting="ambient" /><span class="switch__ui"></span><span>Fondo ambiental</span></label>
+            <label class="switch"><input type="checkbox" data-setting="grain" /><span class="switch__ui"></span><span>Textura de grano</span></label>
+            <label class="switch"><input type="checkbox" data-setting="reducedMotion" /><span class="switch__ui"></span><span>Reducir movimiento</span></label>
+            <label class="switch"><input type="checkbox" data-setting="lowPower" /><span class="switch__ui"></span><span>Modo bajo consumo</span></label>
+          </fieldset>
+          <div class="pf-actions">
+            <div class="seg" role="group" aria-label="Preajustes"><button type="button" data-preset="calm" aria-pressed="false">Calma</button><button type="button" data-preset="default" aria-pressed="false">Equilibrado</button><button type="button" data-preset="hyper" aria-pressed="false">Hiper</button></div>
+            <button class="btn btn--primary btn--sm" type="button" data-all-on><svg aria-hidden="true"><use href="#i-zap" /></svg><span>Activar todos los efectos compatibles</span></button>
+            <button class="btn btn--ghost btn--sm" type="button" id="pf-copy"><svg aria-hidden="true"><use href="#i-copy" /></svg><span>Copiar configuración</span></button>
+            <button class="btn-reset" type="button" id="pf-reset"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Restaurar valores</span></button>
+          </div>
+        </form>
+        <div class="panel-preview" aria-label="Vista previa en vivo">
+          <div class="pp-card" data-tilt><span class="fx-kicker">Vista previa en vivo</span><strong>Material actual</strong><p>Cristal, glow y sombra responden a tus ajustes.</p><div class="pp-meter"><span></span></div><div class="pp-loaders"><span class="ld ld-orbit"><i></i><i></i></span><span class="ld ld-bars"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+          <pre class="pp-json" id="pp-json" aria-label="Configuración actual en JSON"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10 PERFORMANCE ============ -->
+    <section class="lab" id="perf" aria-labelledby="t-perf">
+      <header class="lab__head reveal">
+        <p class="lab__index">10 / Rendimiento</p>
+        <h2 id="t-perf">Rendimiento y capacidades</h2>
+        <p class="lab__desc">Métricas en vivo del bucle de animación compartido, detección de funciones del navegador y una prueba de estrés para medir tu dispositivo.</p>
+      </header>
+      <div class="perf-layout">
+        <article class="demo perf-live" id="demo-perf">
+          <header class="demo__head"><span class="demo__tag">PF·01</span><h3>Monitor en vivo</h3><p>FPS medido sobre los últimos 60 frames del scheduler único de rAF.</p></header>
+          <div class="perf-stats">
+            <div class="stat"><span>FPS</span><b id="ps-fps">--</b></div>
+            <div class="stat"><span>Frame</span><b id="ps-ms">--</b></div>
+            <div class="stat"><span>Tareas activas</span><b id="ps-tasks">--</b></div>
+            <div class="stat"><span>Nodos DOM</span><b id="ps-dom">--</b></div>
+            <div class="stat"><span>Memoria JS</span><b id="ps-mem">n/d</b></div>
+            <div class="stat"><span>DPR efectivo</span><b id="ps-dpr">--</b></div>
+          </div>
+          <div class="perf-graph"><canvas id="perf-canvas" aria-label="Gráfica de FPS en tiempo real"></canvas></div>
+          <div class="demo__controls">
+            <label class="ctl"><span>Partículas de estrés</span><input type="range" id="stress-n" min="500" max="20000" step="500" value="4000" /><output for="stress-n"></output></label>
+            <button class="btn btn--sm btn--primary" id="stress-run" type="button">Ejecutar prueba (4 s)</button>
+            <p class="ctl-note" id="stress-result" role="status">Sin resultados todavía.</p>
+            <button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button>
+          </div>
+        </article>
+        <article class="demo perf-caps" id="demo-caps">
+          <header class="demo__head"><span class="demo__tag">PF·02</span><h3>Capacidades del navegador</h3><p>Detección real de funciones, no suposiciones por user-agent.</p></header>
+          <ul class="caps" id="caps-list"></ul>
+          <dl class="device" id="device-info"></dl>
+          <div class="demo__controls"><button class="btn btn--sm btn--ghost" id="caps-rerun" type="button">Volver a detectar</button><button class="btn-reset" data-reset type="button"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Reiniciar</span></button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="brand brand--footer"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask" /></svg><span class="brand__name">EFFECT<b>LAB</b></span></p>
+      <p class="footer__text">HTML5 · CSS3 · JavaScript (ES Modules) · Canvas 2D · WebGL · Three.js · Web Animations API · View Transitions API · Pointer Events · IntersectionObserver</p>
+      <a class="btn btn--ghost btn--sm" href="#hero">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- Quick settings drawer -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Ajustes rápidos" aria-hidden="true" inert>
+    <header class="drawer__head"><h2>Ajustes rápidos</h2><button class="icon-btn" id="drawer-close" type="button" aria-label="Cerrar ajustes"><svg aria-hidden="true"><use href="#i-close" /></svg></button></header>
+    <div class="drawer__body">
+      <label class="ctl"><span>Tema</span><select data-setting="theme"><option value="phosphor">Phosphor</option><option value="ember">Ember</option><option value="glacier">Glacier</option><option value="daylight">Daylight</option></select></label>
+      <label class="ctl ctl--color"><span>Acento</span><input type="color" data-setting="accent" /></label>
+      <label class="ctl"><span>Velocidad</span><input type="range" id="dq-speed" min="0.25" max="3" step="0.05" data-setting="speed" data-suffix="×" /><output for="dq-speed"></output></label>
+      <label class="ctl"><span>Intensidad</span><input type="range" id="dq-int" min="0" max="2" step="0.05" data-setting="intensity" data-suffix="×" /><output for="dq-int"></output></label>
+      <label class="ctl"><span>Glow</span><input type="range" id="dq-glow" min="0" max="2" step="0.05" data-setting="glow" data-suffix="×" /><output for="dq-glow"></output></label>
+      <label class="switch"><input type="checkbox" data-setting="cursor" /><span class="switch__ui"></span><span>Cursor personalizado</span></label>
+      <label class="switch"><input type="checkbox" data-setting="ambient" /><span class="switch__ui"></span><span>Fondo ambiental</span></label>
+      <label class="switch"><input type="checkbox" data-setting="reducedMotion" /><span class="switch__ui"></span><span>Reducir movimiento</span></label>
+      <label class="switch"><input type="checkbox" data-setting="lowPower" /><span class="switch__ui"></span><span>Bajo consumo</span></label>
+      <a class="btn btn--glass btn--sm" href="#panel" id="drawer-more">Panel completo</a>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__card">
+      <p class="fx-kicker">Diálogo</p>
+      <h2 id="modal-title">Transición de modal</h2>
+      <p>El foco queda atrapado dentro del diálogo. Pulsa Escape, el botón o el fondo para cerrar.</p>
+      <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-close>Cancelar</button><button class="btn btn--primary btn--sm" type="button" data-close>Entendido</button></div>
+    </div>
+  </dialog>
+
+  <div class="toaster" id="toaster" data-pos="bottom-right" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
