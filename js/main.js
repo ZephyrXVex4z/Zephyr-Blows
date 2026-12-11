@@ -1,4 +1,4 @@
-// EFFECT LAB — entry point. Each module is isolated: a failure in one demo never breaks the rest.
+// Zephyr Blows — entry point. Each module is isolated: a failure in one demo never breaks the rest.
 import { initShell } from './modules/shell.js';
 import { initSettingsPanel } from './modules/settings-panel.js';
 import { initHero } from './modules/hero.js';
@@ -29,4 +29,18 @@ document.documentElement.classList.add('is-ready');
 document.addEventListener('effectlab:all-on', () => {
   ['#bg-reactive', '#water-rain', '#three-glass', '#neon-flicker', '#tilt-glare', '#ly-dof', '#car-snap', '#drag-inertia', '#gb-surface', '#haptic-vibrate']
     .forEach((sel) => { const el = document.querySelector(sel); if (el && !el.disabled && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } });
+});
+
+// Skill download: check the ZIP exists in the repo before downloading; otherwise explain it.
+import('./modules/toast.js').then(({ toast }) => {
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-skill-dl]');
+    if (!a || a.dataset.checked === '1') return;
+    e.preventDefault();
+    let ok = false;
+    try { const r = await fetch(a.getAttribute('href'), { method: 'HEAD', cache: 'no-store' }); ok = r.ok; } catch { ok = false; }
+    if (!ok) { toast({ title: 'Skill no disponible', msg: 'No se encontró zephyr-blows-skill.zip en la raíz del repositorio.', type: 'error' }); return; }
+    a.dataset.checked = '1'; a.click(); delete a.dataset.checked;
+    toast({ title: 'Descargando la Skill', msg: 'Súbela a Claude en Configuración → Capacidades → Skills.', type: 'success' });
+  });
 });

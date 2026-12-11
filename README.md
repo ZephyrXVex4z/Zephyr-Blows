@@ -1,28 +1,118 @@
-# EFFECT LAB — Interactive Effects Playground
+<div align="center">
 
-Laboratorio experimental de efectos visuales, animaciones, interacciones y capacidades del frontend moderno. Tiene 10 secciones y más de 80 demos funcionales. Cada demo incluye su nombre, una descripción, controles reales y un botón de reinicio.
+# ZEPHYR BLOWS
 
-## Cómo ejecutarlo
+**Interactive Effects Playground** — más de 80 efectos visuales, animaciones e interacciones del frontend moderno que puedes tocar, ajustar y reiniciar.
 
-El proyecto es estático y no necesita compilación. Usa módulos ES, así que hay que servirlo por HTTP; abrir `index.html` directamente con `file://` no funciona.
+[![Licencia: Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-c6ff4a?style=for-the-badge)](LICENSE)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-r170-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Sin build](https://img.shields.io/badge/build-ninguno-3fd5ff?style=for-the-badge)
+
+<br />
+
+<a href="./zephyr-blows-skill.zip?raw=true">
+  <img alt="Instala esta Skill para Claude o tu IA" src="https://img.shields.io/badge/%E2%AC%87%20Instala%20esta%20Skill-para%20Claude%20o%20tu%20IA-c6ff4a?style=for-the-badge&labelColor=0a0d05" />
+</a>
+
+<br /><br />
+
+<img src="assets/readme/hero.png" alt="Portada de Zephyr Blows con el título en partículas" width="100%" />
+
+<sub>Antes llamado EFFECT LAB.</sub>
+
+</div>
+
+---
+
+## Contenido
+
+- [Características](#características)
+- [Vista previa](#vista-previa)
+- [Instala la Skill para tu IA](#instala-la-skill-para-tu-ia)
+- [Inicio rápido](#inicio-rápido)
+- [Estructura](#estructura)
+- [Secciones](#secciones)
+- [Rendimiento](#rendimiento)
+- [Accesibilidad](#accesibilidad)
+- [Tecnologías](#tecnologías)
+- [Navegadores](#navegadores)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+- [Autor](#autor)
+
+## Características
+
+- **10 secciones y más de 80 demos**, cada una con nombre, descripción, controles reales y botón de reinicio.
+- **Cero dependencias y cero build**: HTML, CSS y JavaScript con módulos ES. Three.js va incluido en `vendor/` y se carga en diferido.
+- **Pensado para táctil**: ripple multitouch, swipe, carrusel con inercia, tilt por giroscopio y campo multitouch.
+- **Panel global** para cambiar tema, acento, velocidad, intensidad, blur, glow, movimiento reducido y bajo consumo en tiempo real.
+- **Un solo bucle `requestAnimationFrame`** que pausa lo que no está en pantalla.
+- **Accesible**: teclado completo, `prefers-reduced-motion` y regiones `aria-live`.
+- **Skill para IA incluida**: descarga un paquete para que Claude (u otra IA) aplique estos efectos en tus proyectos.
+
+## Vista previa
+
+<div align="center">
+  <img src="assets/readme/mobile.png" alt="Zephyr Blows en un móvil de 390 px" width="280" />
+  &nbsp;&nbsp;
+  <img src="assets/readme/skill.png" alt="Sección para descargar la Skill" width="520" />
+</div>
+
+## Instala la Skill para tu IA
+
+El repositorio incluye **[`zephyr-blows-skill.zip`](./zephyr-blows-skill.zip?raw=true)**, una Skill con instrucciones (`SKILL.md`), una referencia técnica de cada efecto y un kit de módulos JavaScript sin dependencias: spotlight, hover por proximidad, ripple, presión, tilt táctil, swipe, carrusel con inercia, campo multitouch, tilt 3D, profundidad, flip, expansión FLIP e iluminación dinámica.
+
+También puedes descargarla desde el botón **«Instala la Skill para tu IA»** del sitio.
+
+| Dónde | Cómo instalarla |
+|---|---|
+| **Claude.ai / app de escritorio** | Configuración → Capacidades → Skills → *Subir skill* → elige `zephyr-blows-skill.zip`. |
+| **Claude Code** | `unzip zephyr-blows-skill.zip -d ~/.claude/skills/` (o en `.claude/skills/` dentro de tu proyecto). |
+| **Otra IA** | Descomprime el ZIP y adjunta `SKILL.md` y la carpeta `kit/` a la conversación. |
+
+Después pide, por ejemplo: *«Usa la skill de Zephyr Blows para añadir tilt 3D y efecto flip a las tarjetas de mi portafolio»*.
+
+```
+zephyr-blows/
+├── SKILL.md              Instrucciones, catálogo y reglas
+├── LICENSE               Apache 2.0
+├── references/effects.md Parámetros y detalles de cada efecto
+└── kit/
+    ├── core/             loop.js · env.js · dom.js
+    ├── effects/          12 módulos ES
+    └── effects.css       Estilos de cada efecto
+```
+
+## Inicio rápido
+
+Es un sitio estático, pero usa módulos ES, así que hay que servirlo por HTTP (abrir `index.html` con `file://` no funciona).
 
 ```bash
+git clone <url-de-este-repositorio> zephyr-blows
+cd zephyr-blows
+
 # Opción 1: Python
-cd effect-lab
 python3 -m http.server 8000
-# abre http://localhost:8000
 
 # Opción 2: Node
 npx serve .
 ```
 
-No hay que instalar dependencias. Three.js viene incluido en `vendor/` y solo se carga cuando te acercas a la sección 3D. Las fuentes se cargan desde Fontshare y Google Fonts; si no hay conexión, se usan fuentes del sistema.
+Abre `http://localhost:8000`. No hay nada que instalar.
+
+**GitHub Pages:** en *Settings → Pages*, elige la rama principal y la carpeta raíz. Todas las rutas son relativas, así que funciona también en subrutas de proyecto.
 
 ## Estructura
 
 ```
-effect-lab/
+zephyr-blows/
 ├── index.html                 Marcado de todas las secciones y demos
+├── zephyr-blows-skill.zip     Skill descargable para Claude u otra IA
+├── LICENSE · NOTICE           Licencia Apache 2.0 y avisos de terceros
+├── assets/readme/             Capturas para este README
 ├── css/
 │   ├── base.css               Tokens de diseño, temas, reset, accesibilidad
 │   ├── layout.css             Header, navegación, hero, secciones, drawer
@@ -31,71 +121,72 @@ effect-lab/
 ├── js/
 │   ├── main.js                Punto de entrada (cada módulo aislado con try/catch)
 │   ├── core/
-│   │   ├── state.js           Ajustes globales (en memoria durante la sesión) y detección del entorno
-│   │   ├── loop.js            Scheduler único con requestAnimationFrame (pausa fuera de pantalla)
-│   │   └── utils.js           Helpers, registro de demos, reinicio y binding de variables CSS
+│   │   ├── state.js           Ajustes globales en memoria y detección del entorno
+│   │   ├── loop.js            Scheduler único con requestAnimationFrame
+│   │   └── utils.js           Helpers, registro de demos, reinicio y variables CSS
 │   └── modules/
-│       ├── shell.js           Navegación, scroll, drawer, revelado, botones de reinicio
-│       ├── settings-panel.js  Panel global y "Activar todos los efectos"
+│       ├── shell.js           Navegación, scroll, drawer, revelado, reinicios
+│       ├── settings-panel.js  Panel global y «Activar todos los efectos»
 │       ├── hero.js            Campo de partículas tipográficas
-│       ├── animations.js      Entradas, muelles, morphing, texto cinético, scroll, parallax…
-│       ├── cursor.js          Cursor personalizado, estela, partículas, magnetismo, distorsión SVG…
-│       ├── touch.js           Ripple, presión, vibración, swipe, carrusel, drag & drop, multitouch…
-│       ├── cards.js           Tilt 3D, glass, neón, holográfica, flip, expansión, iluminación…
-│       ├── backgrounds.js     11 fondos en Canvas, que se pueden aplicar como fondo ambiental
-│       ├── ui-components.js   Notificaciones, toasts, modales, dropdown, tabs, sliders…
-│       ├── webgl.js           Shaders GLSL, refracción, ondas, líquido, CSS 3D, View Transitions
-│       ├── three-scene.js     Escena Three.js (se carga en diferido)
-│       ├── perf.js            Monitor de FPS, prueba de estrés, detección de capacidades
+│       ├── animations.js      Entradas, muelles, morphing, texto cinético, parallax…
+│       ├── cursor.js          Cursor, estela, partículas, magnetismo, distorsión SVG…
+│       ├── touch.js           Ripple, presión, vibración, swipe, carrusel, multitouch…
+│       ├── cards.js           Tilt 3D, glass, neón, holográfica, flip, expansión…
+│       ├── backgrounds.js     11 fondos en Canvas aplicables como fondo ambiental
+│       ├── ui-components.js   Notificaciones, toasts, modales, dropdown, tabs…
+│       ├── webgl.js           Shaders GLSL, refracción, ondas, líquido, CSS 3D
+│       ├── three-scene.js     Escena Three.js (carga diferida)
+│       ├── perf.js            Monitor de FPS, prueba de estrés, capacidades
 │       └── toast.js           Sistema de toasts accesible
-└── vendor/three.module.min.js Three.js r170
+└── vendor/three.module.min.js Three.js r170 (MIT)
 ```
 
 ## Secciones
 
 1. **Hero**: partículas que forman palabras y reaccionan al puntero o al dedo.
-2. **Animaciones**: entradas y salidas, bounce/elastic, morphing SVG, loops, texto cinético, typewriter, degradados, flotantes, animación por scroll, parallax, revelado y transiciones entre escenas.
+2. **Animaciones**: entradas y salidas, bounce/elastic, morphing SVG, loops, texto cinético, typewriter, degradados, flotantes, scroll, parallax, revelado y transiciones entre escenas.
 3. **Cursor**: estilos de cursor, estela, partículas, botones magnéticos, spotlight, proximidad, distorsión SVG y bordes luminosos.
-4. **Táctil**: ripple multitouch, presión, respuesta háptica real (solo si existe la Vibration API), tilt por arrastre o giroscopio, swipe, carrusel con inercia, drag & drop, campo multitouch y selección.
+4. **Táctil**: ripple multitouch, presión, respuesta háptica (solo con Vibration API), tilt por arrastre o giroscopio, swipe, carrusel con inercia, drag & drop, campo multitouch y selección.
 5. **Tarjetas**: 12 materiales y comportamientos distintos.
-6. **Fondos**: 11 algoritmos en Canvas (partículas, conexiones, ondas, gradiente mesh, aurora, ruido, estrellas, Matrix, fluido, etc.). Cualquiera se puede aplicar como fondo de toda la página.
+6. **Fondos**: 11 algoritmos en Canvas (partículas, conexiones, ondas, mesh, aurora, ruido, estrellas, Matrix, fluido…), aplicables a toda la página.
 7. **Componentes UI**: notificaciones, toasts, modales, dropdown, sidebar, tabs, acordeón, progreso, loaders, skeleton, tooltips, botones animados y sliders.
 8. **3D y WebGL**: Three.js, playground de shaders, refracción, ondas, líquido metaball, objetos CSS 3D, capas de profundidad, transiciones de página y scrubbing por scroll.
-9. **Panel global**: tema, color de acento, velocidad, intensidad, blur, glow, sombras, cursor, fondo ambiental, grano, movimiento reducido y bajo consumo. Los ajustes se mantienen durante la sesión y se pueden copiar en JSON.
-10. **Rendimiento**: FPS y tiempo de frame en vivo, tareas activas, nodos DOM, memoria, prueba de estrés y detección de más de 20 APIs del navegador.
+9. **Panel global**: tema, acento, velocidad, intensidad, blur, glow, sombras, cursor, fondo ambiental, grano, movimiento reducido y bajo consumo. Los ajustes duran la sesión y se pueden copiar en JSON.
+10. **Rendimiento**: FPS y tiempo de frame en vivo, tareas activas, nodos DOM, memoria, prueba de estrés y detección de más de 20 APIs.
 
 ## Rendimiento
 
-- Hay un solo bucle `requestAnimationFrame` para todas las demos. Cada tarea se pausa cuando su demo sale de pantalla (IntersectionObserver) y cuando la pestaña está oculta.
-- El DPR se limita según el modo. El **modo bajo consumo** reduce la resolución, las partículas y los FPS del fondo ambiental, y se sugiere automáticamente en dispositivos modestos.
-- Three.js se carga con `import()` dinámico solo al acercarse a la sección 3D.
-- Los efectos se animan con `transform` y `opacity` siempre que es posible.
+- Un solo bucle `requestAnimationFrame`; cada tarea se pausa fuera de pantalla (IntersectionObserver) y con la pestaña oculta.
+- DPR limitado según el modo. El **modo bajo consumo** reduce resolución, partículas y FPS del fondo, y se sugiere en dispositivos modestos.
+- Three.js se carga con `import()` dinámico al acercarse a la sección 3D.
+- Animaciones sobre `transform` y `opacity` siempre que es posible.
 
 ## Accesibilidad
 
-- Se respeta `prefers-reduced-motion`, y además hay un interruptor manual de movimiento reducido. Las demos interactivas siguen respondiendo, pero sin animaciones automáticas.
-- Todo se puede usar con teclado: foco visible, Escape cierra los menús, los diálogos y el panel, y las tabs y el dropdown se manejan con flechas.
-- Los controles tienen etiquetas, `aria-*` y regiones `aria-live` para los resultados.
-- Ningún efecto depende solo del hover: en pantallas táctiles todo funciona con toque y arrastre.
-- El cursor personalizado solo se activa con un puntero fino.
-- Contraste alto en todos los temas.
+- Respeta `prefers-reduced-motion` e incluye un interruptor manual de movimiento reducido.
+- Uso completo con teclado: foco visible, Escape cierra menús, diálogos y panel; tabs y dropdown con flechas.
+- Controles con etiquetas, `aria-*` y regiones `aria-live`.
+- Ningún efecto depende solo del hover; en táctil todo funciona con toque y arrastre.
+- El cursor personalizado solo se activa con puntero fino.
 
-## Tecnologías utilizadas
+## Tecnologías
 
-- HTML5 semántico (`<dialog>`, `<section>`, ARIA)
-- CSS3: custom properties, `color-mix()`, `backdrop-filter`, container queries, transforms 3D, `clip-path`, `@property`, `mask`
-- JavaScript moderno (ES modules, sin framework ni paso de build)
-- Canvas 2D
-- WebGL 1 y shaders GLSL escritos a mano
-- Three.js r170, incluido en el proyecto
-- Web Animations API
-- View Transitions API (con respaldo en WAAPI)
-- Filtros SVG (`feTurbulence`, `feDisplacementMap`) y morphing de paths SVG
-- Pointer Events (multitouch y captura de puntero)
-- IntersectionObserver y ResizeObserver
-- Vibration API y DeviceOrientation (opcionales, solo si el dispositivo los soporta)
-- Clipboard API para exportar la configuración
+HTML5 semántico · CSS3 (custom properties, `color-mix()`, `backdrop-filter`, container queries, transforms 3D, `@property`, `mask`) · JavaScript ES Modules · Canvas 2D · WebGL 1 y GLSL · Three.js r170 · Web Animations API · View Transitions API · filtros SVG · Pointer Events · IntersectionObserver / ResizeObserver · Vibration y DeviceOrientation (opcionales) · Clipboard API.
 
 ## Navegadores
 
-Probado en las versiones actuales de Chromium. Las funciones avanzadas (View Transitions, Vibration, giroscopio) se detectan antes de usarse y tienen alternativa cuando no están disponibles. La sección 10 muestra qué soporta tu navegador.
+Probado en versiones actuales de Chromium. Las funciones avanzadas (View Transitions, Vibration, giroscopio) se detectan antes de usarse y tienen alternativa. La sección 10 muestra qué soporta tu navegador.
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un Pull Request.
+
+## Licencia
+
+Distribuido bajo la **[Licencia Apache 2.0](LICENSE)**: puedes usarlo, modificarlo y redistribuirlo libremente, también en proyectos comerciales, conservando el aviso de copyright y la licencia. Consulta [NOTICE](NOTICE) para los componentes de terceros (Three.js, MIT).
+
+## Autor
+
+Hecho por **Zephyr** — [@ZephyrXVex4z](https://github.com/ZephyrXVex4z)
+
+<div align="center"><sub>IN SEARCH OF A NEARER FUTURE</sub></div>

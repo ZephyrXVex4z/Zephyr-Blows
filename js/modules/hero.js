@@ -4,7 +4,7 @@ import { $, $$, fitCanvas, rand, toHex, hexToRgb } from '../core/utils.js';
 import { addTask } from '../core/loop.js';
 import { settings, env, cssVar } from '../core/state.js';
 
-const WORDS = ['FX', 'LAB', 'GL', '3D', 'CSS'];
+const WORDS = ['FX', 'ZB', 'GL', '3D', 'CSS'];
 const ROTATE = ['animaciones', 'shaders', 'partículas', 'gestos táctiles', 'microinteracciones', 'transiciones'];
 
 export function initHero() {
@@ -72,7 +72,7 @@ export function initHero() {
     if (!w || !h) return;
     const wide = w > 900;
     const off = document.createElement('canvas');
-    const ow = Math.round(wide ? w * 0.5 : w), oh = Math.round(wide ? h * 0.8 : h * 0.55);
+    const ow = Math.round(wide ? w * 0.3 : w), oh = Math.round(wide ? h * 0.8 : h * 0.55);
     off.width = ow; off.height = oh;
     const o = off.getContext('2d');
     const fontSize = Math.min(oh * 0.85, (ow / Math.max(word.length, 1.6)) * 1.25);
@@ -83,7 +83,7 @@ export function initHero() {
     const gap = Math.max(3, Math.round(Math.sqrt((ow * oh) / env.budget(2600)) * 0.52));
     const pts = [];
     for (let y = 0; y < oh; y += gap) for (let x = 0; x < ow; x += gap) if (data[(y * ow + x) * 4 + 3] > 128) pts.push([x, y]);
-    const ox = wide ? w * 0.48 : 0, oy = wide ? h * 0.1 : h * 0.22;
+    const ox = wide ? w * 0.68 : 0, oy = wide ? h * 0.1 : h * 0.22;
     // reuse particles to morph between words
     const next = [];
     for (let i = 0; i < pts.length; i++) {

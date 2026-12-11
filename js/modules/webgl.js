@@ -128,8 +128,8 @@ function makeTexture(kind) {
   if (kind === 'refract') {
     x.fillStyle = '#0b0d10'; x.fillRect(0, 0, 1024, 640);
     x.strokeStyle = 'rgba(255,255,255,.09)'; x.lineWidth = 2; for (let i = 0; i <= 1024; i += 48) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 640); x.stroke(); } for (let j = 0; j <= 640; j += 48) { x.beginPath(); x.moveTo(0, j); x.lineTo(1024, j); x.stroke(); }
-    x.fillStyle = acc; x.font = '700 190px "Clash Display", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('EFFECT', 512, 240);
-    x.fillStyle = '#ffffff'; x.fillText('LAB', 512, 420);
+    x.fillStyle = acc; x.font = '700 190px "Clash Display", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ZEPHYR', 512, 240);
+    x.fillStyle = '#ffffff'; x.fillText('BLOWS', 512, 420);
     x.fillStyle = a3; x.font = '500 28px "JetBrains Mono", monospace'; x.fillText('refract(I, N, 1.0 / ior)', 512, 560);
   } else {
     const g = x.createLinearGradient(0, 0, 1024, 640); g.addColorStop(0, '#0a0c10'); g.addColorStop(1, '#14171d'); x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
